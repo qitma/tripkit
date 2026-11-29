@@ -4,6 +4,9 @@ A small app for business and vacation trips: packing, documents, itinerary and m
 
 In the app, tap **?** (top right) for this guide or **Start tour** for a step-by-step walkthrough. The tour is also offered the first time you open the app.
 
+## Getting around
+Four sections: **Checklist** (Packing + Documents), **Plan**, **Money** and **Journal** (Notes + Diary). On a phone they're in the bottom bar, lists show as rows (tap the boxes to tick, tap an item to edit), with a quick **Add** box, **Paste list** and a **grid button** for the full spreadsheet. On a computer they're tabs at the top with the spreadsheet grid.
+
 ## Quick start
 1. **Trips → + New trip.** Enter From, Transit via (optional), To, dates, Vacation / Business and Domestic / Abroad. Leave "Prefill" on to get a ready-made packing and document list.
 2. **Packing / Documents:** keep the switch on **Going** and tick **Go** as things go in your bag.
@@ -20,6 +23,7 @@ In the app, tap **?** (top right) for this guide or **Start tour** for a step-by
 | Itinerary | Date, time, place, area, est. cost, notes; one chip per day |
 | Money | Brought vs Spent, multi-currency, per-trip rates, money left, per-day allowance, spending by category |
 | Notes | Cards for hotel address & phone, contacts, flights, emergency numbers, Wi-Fi. Templates or blank, any fields. **Copy** on every value, **Call** for phone numbers, **Map** for addresses |
+| Diary | Journal → Diary: one entry per day with title, text, 1–5 rating and that day's spending from Money. Mark a **lesson for next trip**; lessons from earlier trips to the same destination show at the top when you plan again |
 | Custom columns | Tap **+** at the end of the headers to add Text / Number / Date columns per tab |
 
 ## Spreadsheet-style editing
@@ -38,7 +42,7 @@ In the app, tap **?** (top right) for this guide or **Start tour** for a step-by
 Edit on your phone and laptop with one sync code. Data is encrypted on the device before upload, and offline edits merge when you're back online. Setup uses your Cloudflare account (a free Worker + D1 database); see **CLOUDFLARE-SYNC.md**. In the app: **Trips → Set up sync**.
 
 ## Hosting
-See **DEPLOY.md** for the step-by-step GitHub Pages guide. After any update, change the cache name in `sw.js` (for example `tripkit-v6` → `tripkit-v7`) so installed phones fetch the new version.
+See **DEPLOY.md** for the step-by-step GitHub Pages guide. After any update, change the cache name in `sw.js` (for example `tripkit-v9` → `tripkit-v10`) so installed phones fetch the new version.
 
 ## Files
 `index.html` (the whole app; set `SYNC_URL` near the top of the script), `sw.js` (offline cache), `manifest.webmanifest` + icons (install), `worker.js` (Cloudflare sync server, not uploaded to GitHub), `README.md`, `DEPLOY.md`, `CLOUDFLARE-SYNC.md`.

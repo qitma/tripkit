@@ -77,15 +77,15 @@ button{cursor:pointer;touch-action:manipulation}
 
 /* tabs */
 .tabs{position:sticky;top:0;z-index:5;background:var(--bg);padding:12px 0 10px;margin-top:6px}
-.seg{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:var(--panel);border-radius:12px;padding:3px}
-.seg .ind{position:absolute;top:3px;bottom:3px;left:3px;width:calc((100% - 6px)/5);background:var(--bg);border-radius:9px;box-shadow:var(--shadow);transition:transform .28s var(--ease-out)}
+.seg{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--panel);border-radius:12px;padding:3px}
+.seg .ind{position:absolute;top:3px;bottom:3px;left:3px;width:calc((100% - 6px)/4);background:var(--bg);border-radius:9px;box-shadow:var(--shadow);transition:transform .28s var(--ease-out)}
 .tab{position:relative;border:0;background:none;min-height:40px;font-weight:500;font-size:15px;color:var(--mute);transition:color .2s}
 .tab.on{color:var(--ink)}
 .tab small{font-variant-numeric:tabular-nums;opacity:.7;margin-left:4px;font-size:12.5px}
 
 /* toolbar */
 .tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0 10px}
-.search{flex:1 1 200px;min-height:40px;border-radius:10px;border:0;background:var(--panel);padding:0 12px;font-size:16px;outline:none}
+.search{flex:1 1 150px;min-height:40px;border-radius:10px;border:0;background:var(--panel);padding:0 12px;font-size:16px;outline:none}
 .search:focus{box-shadow:0 0 0 2px var(--accent)}
 .chips{display:flex;gap:6px;overflow-x:auto;padding:2px 0 6px;scrollbar-width:none;margin-bottom:4px}
 .chips::-webkit-scrollbar{display:none}
@@ -194,7 +194,7 @@ table.g{border-collapse:separate;border-spacing:0;width:100%;min-width:640px}
 
 /* toast */
 .toast{position:fixed;left:50%;bottom:max(18px,env(safe-area-inset-bottom));z-index:30;display:flex;align-items:center;gap:12px;background:var(--ink);color:var(--bg);padding:10px 10px 10px 16px;border-radius:12px;font-size:14.5px;box-shadow:0 12px 30px -8px rgba(0,0,0,.4);transform:translate(-50%,calc(100% + 30px));opacity:0;transition:transform .3s var(--ease-out),opacity .3s var(--ease-out);max-width:calc(100vw - 24px)}
-.toast.open{transform:translate(-50%,0);opacity:1}
+.toast{pointer-events:none}.toast.open{transform:translate(-50%,0);opacity:1;pointer-events:auto}
 .toast button{border:0;background:rgba(127,127,127,.25);color:inherit;border-radius:8px;padding:6px 10px;font-weight:600;font-size:14px}
 .sample{font-size:12.5px;color:var(--mute);margin:8px 2px 0}
 
@@ -264,12 +264,97 @@ table.g{border-collapse:separate;border-spacing:0;width:100%;min-width:640px}
  .nrow{grid-template-columns:minmax(0,1fr) 40px;grid-template-areas:"k x" "v v";gap:4px;padding:8px 0;margin:0;border-top:1px solid var(--line)}
  .nrow .ek{grid-area:k;min-height:36px;background:none;padding:0 2px;font-size:14px}
  .nrow .ev{grid-area:v}.nrow .nrm{grid-area:x}}
+/* v9: groups, bottom bar, phone list, diary */
+#tripBar{display:none;flex:1;min-width:0;align-items:center;gap:10px;border:0;background:var(--accent);color:#fff;border-radius:14px;padding:8px 12px 8px 14px;text-align:left;min-height:52px;transition:transform .16s var(--ease-out)}
+#tripBar:active{transform:scale(.98)}
+#tripBar .tb{flex:1;min-width:0;display:flex;flex-direction:column}
+#tripBar small{font-size:12.5px;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#tripBar b{font-size:16px;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#tripBar svg{width:18px;height:18px;flex:none}
+#bnav{display:none}
+.subseg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));background:var(--panel);border-radius:12px;padding:3px;margin:2px 0 12px}
+.subseg button{border:0;background:none;border-radius:9px;min-height:42px;font-size:15px;color:var(--mute);transition:background-color .16s,color .16s,transform .16s var(--ease-out)}
+.subseg button:active{transform:scale(.97)}
+.subseg button.on{background:var(--bg);color:var(--ink);font-weight:600;box-shadow:var(--shadow)}
+.subseg small{font-size:12.5px;margin-left:4px;color:var(--mute);font-weight:500;font-variant-numeric:tabular-nums}
+.qadd{display:flex;gap:8px;margin:0 0 10px}
+.qadd input{flex:1;min-width:0;min-height:46px;border:0;border-radius:12px;background:var(--panel);padding:0 14px;font-size:16px;outline:none}
+.qadd input:focus{box-shadow:0 0 0 2px var(--accent)}
+.list{border-radius:14px;box-shadow:0 0 0 1px var(--line);overflow:hidden;background:var(--bg)}
+.lrow{display:flex;align-items:center;border-bottom:1px solid var(--line);min-height:58px}
+.list>.lrow:last-child{border-bottom:0}
+.lmain{flex:1;min-width:0;border:0;background:none;text-align:left;padding:8px 6px 8px 14px;display:flex;align-items:center;gap:10px;min-height:58px}
+.lmain:active{background:var(--panel)}
+.ltx{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.lt{font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lt.empty{color:var(--mute);font-style:italic}
+.ls{font-size:13px;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ls.warn{color:var(--stamp)}
+.lrow.done .lt{color:var(--mute);text-decoration:line-through;text-decoration-color:var(--line)}
+.ltime{width:46px;flex:none;font-weight:600;font-size:15px;font-variant-numeric:tabular-nums}
+.ltime.none{color:var(--mute);font-weight:400}
+.lamt{flex:none;text-align:right;display:flex;flex-direction:column;align-items:flex-end}
+.lamt b{font-size:16px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.lamt small{font-size:12.5px;color:var(--mute);font-variant-numeric:tabular-nums;white-space:nowrap}
+.lamt.in b{color:light-dark(#1d7a47,#5fd08f)}
+.lamt.warn small{color:var(--stamp)}
+.lck{width:50px;min-height:58px;border:0;background:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:0;flex:none;transition:transform .16s var(--ease-out)}
+.lck:active{transform:scale(.9)}
+.lck span{width:24px;height:24px;border-radius:7px;box-shadow:inset 0 0 0 1.5px light-dark(rgba(0,0,0,.28),rgba(255,255,255,.3));display:grid;place-items:center;transition:background-color .16s,box-shadow .16s}
+.lck svg{width:15px;height:15px;stroke:#fff;stroke-width:3;fill:none;stroke-dasharray:20;stroke-dashoffset:20;transition:stroke-dashoffset .2s var(--ease-out)}
+.lck small{font-size:11px;color:var(--mute);font-weight:500}
+.lck.act small{color:var(--accent);font-weight:700}
+.lck[aria-pressed=true] span{background:var(--ok);box-shadow:none}
+.lck[aria-pressed=true] svg{stroke-dashoffset:0}
+.lck:focus-visible,.lmain:focus-visible,.bn:focus-visible,.subseg button:focus-visible,#tripBar:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.lhead{padding:9px 14px 7px;font-size:13px;font-weight:600;color:var(--mute);background:var(--panel);border-bottom:1px solid var(--line)}
+.rk{margin:2px 12px 6px 0}
+#pl-text{font:inherit;font-size:16px}
+/* diary */
+.lessons{background:light-dark(#eef2ff,#17203d);border-radius:14px;padding:12px 14px;margin-bottom:12px}
+.lessons .lh{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:light-dark(#1f3fb8,#a9bbff);margin-bottom:4px}
+.lessons ul{margin:0;padding-left:18px}
+.lessons li{font-size:15px;line-height:1.45;margin:4px 0}
+.lessons li small{display:block;font-size:12.5px;color:var(--mute)}
+.dcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:10px;align-items:start}
+.dcard{background:var(--panel);border-radius:16px;padding:14px;cursor:pointer;transition:transform .16s var(--ease-out)}
+.dcard:active{transform:scale(.99)}
+.dcard:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.dcard header{display:flex;align-items:center;gap:8px}
+.dd{font-size:13px;color:var(--mute)}
+.stars{margin-left:auto;font-size:15px;letter-spacing:1px;color:light-dark(#c9cacd,#4a4c52);white-space:nowrap}
+.stars i{font-style:normal}.stars i.on{color:#f5a524}
+.dcard h3{margin:4px 0 6px;font-size:17px;letter-spacing:-.01em;overflow-wrap:anywhere}
+.dcard p{margin:0;font-size:15px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
+.dchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.dchips span{background:var(--bg);border-radius:999px;padding:5px 10px;font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums}
+.dchips .lesson{color:light-dark(#1f3fb8,#a9bbff);font-weight:500}
+.dacts{display:flex;gap:6px;justify-content:flex-end;margin-top:10px}
+.rate5{display:flex;gap:2px}
+.rate5 button{width:44px;height:44px;border:0;background:none;font-size:26px;line-height:1;color:light-dark(#c9cacd,#4a4c52);border-radius:10px;transition:transform .16s var(--ease-out),color .16s}
+.rate5 button:active{transform:scale(.88)}
+.rate5 button.on{color:#f5a524}
+#de-text{font:inherit;font-size:16px;min-height:140px;padding:10px 12px}
+@media(max-width:720px){
+ .brand,#tripsBtn,.tabs,#pass{display:none}
+ #tripBar{display:flex}
+ .top{margin-bottom:12px}
+ #bnav{display:grid;position:fixed;left:0;right:0;bottom:0;z-index:15;grid-template-columns:repeat(4,minmax(0,1fr));background:color-mix(in srgb,var(--bg) 94%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:4px max(6px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(6px,env(safe-area-inset-left))}
+ .bn{border:0;background:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:54px;color:var(--mute);font-size:12px;font-weight:500;transition:transform .16s var(--ease-out),color .16s}
+ .bn svg{width:24px;height:24px}
+ .bn.on{color:var(--accent);font-weight:700}
+ .bn:active{transform:scale(.94)}
+ .wrap{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+ .toast{bottom:calc(80px + env(safe-area-inset-bottom))}
+ .sheet{padding-bottom:max(18px,env(safe-area-inset-bottom))}
+}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}}
 </style>
 </head>
 <body>
 <div class="wrap">
  <header class="top">
+  <button id="tripBar" type="button"></button>
   <div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#2c5cff"/><path d="M9 17l4 4 10-10" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>TripKit</div>
   <button class="status" id="status" aria-label="Sync status"><i></i><span>Saved on this device</span></button>
   <button class="btn" id="installBtn" hidden>Install</button>
@@ -280,6 +365,7 @@ table.g{border-collapse:separate;border-spacing:0;width:100%;min-width:640px}
  <nav class="tabs"><div class="seg" id="seg" role="tablist"></div></nav>
  <main id="panel"></main>
 </div>
+<nav id="bnav" aria-label="Sections"></nav>
 <div class="ov" id="ov"></div>
 <div class="sheet" id="sheet" role="dialog" aria-modal="true"></div>
  <div id="tourBlock" hidden></div><div id="tourHi" hidden></div><div id="tourPop" role="dialog" aria-live="polite" hidden></div>
@@ -292,7 +378,7 @@ table.g{border-collapse:separate;border-spacing:0;width:100%;min-width:640px}
    e.g. const SYNC_URL = 'https://tripkit-sync.yourname.workers.dev';
    Leave empty to type it inside the app instead (Trips → Sync between devices). */
 const SYNC_URL = 'https://tripkit-sync.qitmahendra.workers.dev';
-const APP_VERSION = '8';
+const APP_VERSION = '9';
 
 const KEY='tripkit.v1';
 const $=s=>document.querySelector(s);
@@ -303,7 +389,7 @@ const todayISO=()=>{const d=new Date();return new Date(d-d.getTimezoneOffset()*6
 const framed=(()=>{try{return window.self!==window.top}catch(e){return true}})();
 
 const STAGES=['Before departure','At departure','In transit','On arrival','Return trip'];
-const TABS=[{k:'pack',l:'Packing',sh:'Pack'},{k:'docs',l:'Documents',sh:'Docs'},{k:'plan',l:'Itinerary',sh:'Plan'},{k:'money',l:'Money',sh:'Money'},{k:'notes',l:'Notes',sh:'Notes'}];
+const TABS=[{k:'pack',l:'Packing',sh:'Pack'},{k:'docs',l:'Documents',sh:'Docs'},{k:'plan',l:'Itinerary',sh:'Plan'},{k:'money',l:'Money',sh:'Money'},{k:'notes',l:'Notes',sh:'Notes'},{k:'diary',l:'Diary',sh:'Diary'}];
 const MCATS=['Transport','Lodging','Food','Activities','Shopping','Work','Other'];
 const COLS={
  pack:[{k:'done',t:'check',l:'Go'},{k:'back',t:'check',l:'Back'},{k:'name',l:'Item',w:180},{k:'cat',l:'Category',list:['Clothes','Toiletries','Electronics','Health','Work','Essentials','Misc'],w:120},{k:'qty',l:'Qty',t:'num',w:64},{k:'bag',l:'Bag',list:['Carry-on','Checked','Backpack','Wear it'],w:110},{k:'note',l:'Notes',w:160}],
@@ -382,6 +468,9 @@ function save(now){clearTimeout(saveT);const go=()=>{try{localStorage.setItem(KE
 let S=load();
 if(!S||!Array.isArray(S.trips)||!S.trips.length){const z=shenzhen();S={v:1,trips:[z],cur:z.id,tab:'docs'}}
 else if(!S.trips.some(t=>t.seed==='szx')){const z=shenzhen();S.trips.unshift(z);S.cur=z.id;S.tab='docs'}
+/* Data safety: before a new app version first runs on this device, keep an untouched copy of the saved data. */
+try{if(S.appv!==APP_VERSION){const raw=localStorage.getItem(KEY);if(raw){for(let i=localStorage.length-1;i>=0;i--){const k=localStorage.key(i);if(k&&k.startsWith('tripkit.backup.'))localStorage.removeItem(k)}localStorage.setItem('tripkit.backup.before-v'+APP_VERSION,raw)}S.appv=APP_VERSION}}catch(e){}
+if(!S.sub)S.sub={checklist:S.tab==='docs'?'docs':'pack',journal:'notes'};
 const view={q:'',hide:false,chip:{},sort:{plan:{k:'date',d:1}},order:{},resort:{}};
 const trip=()=>S.trips.find(t=>t.id===S.cur)||S.trips[0];
 
@@ -410,6 +499,7 @@ function renderPass(){
  const used=s.br?Math.min(1,s.sp/s.br):0;
  const home=t.leg==='back';
  const m=[['pack',home?'Packed for home':'Packed',`${s.pack.d}/${s.pack.n}`,pct(s.pack)],['docs',home?'Docs for home':'Documents',`${s.docs.d}/${s.docs.n}`,pct(s.docs)],['plan','Itinerary',`${s.plan.d}/${s.plan.n}`,pct(s.plan)],['money','Money left',money(s.left,t.home),s.br?1-used:0]];
+ renderTripBar();
  $('#pass').innerHTML=`<div class="pass">
   <div class="pass-head"><div class="pass-name">${esc(t.name)}</div><div class="tags">${home?'<span class="tag" style="background:#fff;color:var(--accent)">Going home</span>':''}<span class="tag">${t.kind==='business'?'Business':'Vacation'}</span><span class="tag">${t.scope==='abroad'?'Abroad':'Domestic'}</span></div></div>
   <div class="route"><div><small>From</small><b>${esc(t.from||'—')}</b></div>
@@ -422,10 +512,10 @@ function renderPass(){
 
 /* ---------- render: tabs ---------- */
 function renderTabs(){
- const t=trip(),s=stats(t),i=TABS.findIndex(x=>x.k===S.tab);
- $('#seg').innerHTML=`<div class="ind" style="transform:translateX(${i*100}%)"></div>`+TABS.map(x=>{
-  const c=x.k==='money'?t.money.length:x.k==='notes'?notesOf(t).length:`${s[x.k].d}/${s[x.k].n}`;
-  return `<button class="tab${x.k===S.tab?' on':''}" role="tab" aria-selected="${x.k===S.tab}" data-tab="${x.k}"><span class="lg">${x.l}</span><span class="sm">${x.sh}</span><small>${c}</small></button>`}).join('');
+ const t=trip(),s=stats(t),g=groupOf(S.tab),gi=GROUPS.indexOf(g);
+ const cnt=x=>x.k==='checklist'?`${s.pack.d+s.docs.d}/${s.pack.n+s.docs.n}`:x.k==='journal'?notesOf(t).length+(t.diary||[]).length:tabCount(t,s,x.k);
+ $('#seg').innerHTML=`<div class="ind" style="transform:translateX(${gi*100}%)"></div>`+GROUPS.map(x=>`<button class="tab${x===g?' on':''}" role="tab" aria-selected="${x===g}" data-group="${x.k}">${x.l}<small>${cnt(x)}</small></button>`).join('');
+ $('#bnav').innerHTML=GROUPS.map(x=>`<button class="bn${x===g?' on':''}" data-group="${x.k}"${x===g?' aria-current="page"':''}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${x.ic}</svg>${x.l}</button>`).join('');
 }
 
 /* ---------- render: panel ---------- */
@@ -470,6 +560,7 @@ function cellHTML(tab,c,r,t){
 }
 function renderPanel(){
  if(S.tab==='notes'){renderNotes();return}
+ if(S.tab==='diary'){renderDiary();return}
  const t=trip(),tab=S.tab,cols=colsFor(t,tab),g=GROUP[tab],ck=CK(tab,t),two=tab==='pack'||tab==='docs';
  const all=t[tab],rows=rowsFor(tab);
  const groups=groupsFor(t,tab);
@@ -482,14 +573,18 @@ function renderPanel(){
  const head=cols.map(c=>c.t==='check'?`<th class="ck${c.k==='back'?' ck2':''}${two&&c.k===ck?' act':''}">${c.l||''}</th>`:`<th class="s${so.k===c.k?' sorted':''}" data-sort="${esc(c.k)}" style="min-width:${c.w}px">${esc(c.l)}<span class="ar">${so.k===c.k?(so.d>0?'↑':'↓'):'↕'}</span></th>`).join('')+'<th class="x"><button class="addcol" data-act="cols" aria-label="Add or edit columns" title="Add / edit columns">+</button></th>';
  const body=rows.map(r=>`<tr data-id="${r.id}"${r[ck]?' class="done"':''}>${cols.map(c=>cellHTML(tab,c,r,t)).join('')}<td class="x"><button class="del" data-act="del" aria-label="Delete row">×</button></td></tr>`).join('');
  const legBar=two?legHTML(t,tab,s):'';
+ const lm=listMode(),phone=smallScreen();
  const emptyMsg=view.missing&&t.leg==='back'&&two?'Nothing missing — everything you brought is ticked Back.':all.length?'No rows match this filter.':tab==='plan'?'No places yet. Add the spots you want to visit.':'Nothing here yet.';
- $('#panel').innerHTML=`${tab==='money'?`<div id="msum">${moneySummary(t,s)}</div>`:''}
+ $('#panel').innerHTML=`${subsegHTML()}${tab==='money'?`<div id="msum">${moneySummary(t,s)}</div>`:''}
   <div class="tools"><input class="search" id="q" type="search" placeholder="Search ${TABS.find(x=>x.k===tab).l.toLowerCase()}…" value="${esc(view.q)}" aria-label="Search">
-  ${tab!=='money'?`<label class="toggle"><input type="checkbox" id="hide"${view.hide?' checked':''}>Hide done</label>`:''}</div>
+  ${tab!=='money'?`<label class="toggle"><input type="checkbox" id="hide"${view.hide?' checked':''}>Hide done</label>`:''}${phone?`<button class="btn icon" data-act="gridtoggle" aria-label="${lm?'Switch to grid view':'Switch to list view'}" title="${lm?'Grid view':'List view'}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">${lm?'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M3 15h18M9 4v16"/>':'<path d="M8 6h13M8 12h13M8 18h13"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/>'}</svg></button>`:''}</div>
   ${legBar}${chips}${prog}
-  <div class="gwrap"><table class="g"><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table>${rows.length?'':`<div class="empty">${emptyMsg}</div>`}</div>
+  ${lm?`${two?`<form class="qadd" id="qaddf"><input id="qadd" placeholder="Add ${ITEM[tab]}… (Enter to add more)" aria-label="Add ${ITEM[tab]}" autocomplete="off" enterkeyhint="send"><button class="btn pri" type="submit">Add</button></form>`:`<div class="qadd"><button class="btn pri" data-act="radd">+ Add ${ITEM[tab]}</button></div>`}
+  <div class="list" id="list">${listRows(t,tab,rows)}</div>${rows.length?'':`<div class="empty">${emptyMsg}</div>`}
+  <div class="addrow">${tab!=='money'?'<button class="btn" data-act="pastelist">Paste list</button>':''}<button class="btn ghost" data-act="cleardone"${tab==='money'?' hidden':''}>Uncheck ${two?(ck==='back'?'Back':'Go'):'all'}</button><span class="hint">Tap an item to edit all its details</span></div>`:
+  `<div class="gwrap"><table class="g"><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table>${rows.length?'':`<div class="empty">${emptyMsg}</div>`}</div>
   <div class="addrow"><button class="btn pri" data-act="add">+ Add row</button><button class="btn ghost" data-act="cleardone"${tab==='money'?' hidden':''}>Uncheck ${two?(ck==='back'?'Back':'Go'):'all'}</button>
-  <span class="hint">Enter = next row · paste lines from a sheet to add many</span></div>${lists}
+  <span class="hint">Enter = next row · paste lines from a sheet to add many</span></div>`}${lists}
   ${t.seed==='szx'&&!t.start?'<p class="sample">Prefilled for Jakarta → Singapore → Shenzhen. Add your dates in Trips → Edit current, and set CNY / SGD rates in Money.</p>':''}`;
 }
 function groupsFor(t,tab){
@@ -561,7 +656,7 @@ function renderNotes(){
  const t=trip(),all=notesOf(t),q=view.q.trim().toLowerCase();
  const list=q?all.filter(n=>JSON.stringify([n.title,n.text,(n.items||[]).map(f=>[f.k,f.v])]).toLowerCase().includes(q)):all;
  const tpl=NOTE_TPL.filter(x=>x.key!=='blank').map(x=>`<button class="chip" data-act="ntpl" data-tpl="${x.key}">+ ${x.title}</button>`).join('');
- $('#panel').innerHTML=`<div class="tools"><input class="search" id="q" type="search" placeholder="Search notes…" value="${esc(view.q)}" aria-label="Search notes"><button class="btn pri" data-act="nadd">+ Add note</button></div>
+ $('#panel').innerHTML=`${subsegHTML()}<div class="tools"><input class="search" id="q" type="search" placeholder="Search notes…" value="${esc(view.q)}" aria-label="Search notes"><button class="btn pri" data-act="nadd">+ Add note</button></div>
   ${list.length?`<div class="ncards">${list.map(noteCard).join('')}</div>`:all.length?'<div class="empty">No notes match your search.</div>':
   `<div class="nempty"><p>Keep the details you need at hand — hotel address, contacts, flights, Wi-Fi. Tap a value’s <b>Copy</b> to paste it into a ride app, or show it to a taxi driver.</p><div class="tplrow">${tpl}</div></div>`}`;
 }
@@ -640,7 +735,15 @@ P.addEventListener('click',e=>{
  const b=e.target.closest('button,th[data-sort]');if(!b)return;
  if(b.dataset.chip!==undefined){view.chip[S.tab]=b.dataset.chip;renderPanel();return}
  if(b.dataset.sort){const k=b.dataset.sort,cur=view.sort[S.tab];view.sort[S.tab]=!cur||cur.k!==k?{k,d:1}:cur.d===1?{k,d:-1}:null;view.resort[trip().id+':'+S.tab]=true;renderPanel();return}
- const act=b.dataset.act,tr=b.closest('tr[data-id]');
+ if(b.dataset.tab){goTab(b.dataset.tab);return}
+ const act=b.dataset.act,tr=b.closest('tr[data-id],.lrow[data-id]');
+ if(act==='gridtoggle'){S.grid=!S.grid;renderPanel();save();return}
+ if(act==='redit'&&tr){rowEditor(tr.dataset.id);return}
+ if(act==='radd'){const t=trip(),arr=t[S.tab],r=newRow(S.tab,arr.at(-1)||null);arr.push(r);save();rowEditor(r.id,true);return}
+ if(act==='pastelist'){pasteListSheet();return}
+ if(act==='dnew'){diaryEditor(null);return}
+ if(act==='dedit'){diaryEditor(b.closest('[data-did]')?.dataset.did);return}
+ if(act==='ddel'){delDiary(b.closest('[data-did]')?.dataset.did);return}
  if(act==='nadd'){noteTplSheet();return}
  if(act==='ntpl'){noteEditor(null,b.dataset.tpl);return}
  if(act==='nedit'){noteEditor(b.closest('[data-nid]')?.dataset.nid);return}
@@ -656,9 +759,13 @@ P.addEventListener('click',e=>{
  if(act==='cleardone'){const k=CK(S.tab),arr=trip()[S.tab],prev=arr.filter(r=>r[k]).map(r=>r.id);if(!prev.length)return;arr.forEach(r=>r[k]=false);renderAll();
   toast(`Unchecked ${prev.length} items`,'Undo',()=>{arr.forEach(r=>{if(prev.includes(r.id))r[k]=true});renderAll()})}
 });
-P.addEventListener('click',e=>{if(e.target.closest('button,a,input'))return;const c=e.target.closest('.ncard[data-nid]');if(c&&!getSelection().toString())noteEditor(c.dataset.nid)});
+P.addEventListener('click',e=>{if(e.target.closest('button,a,input'))return;if(getSelection().toString())return;const c=e.target.closest('.ncard[data-nid]');if(c){noteEditor(c.dataset.nid);return}const d=e.target.closest('.dcard[data-did]');if(d)diaryEditor(d.dataset.did)});
+P.addEventListener('submit',e=>{if(e.target.id!=='qaddf')return;e.preventDefault();const inp=$('#qadd'),v=inp.value.trim();if(!v){inp.focus();return}
+ const t=trip(),tab=S.tab,arr=t[tab],r=newRow(tab,arr.at(-1)||null);r.name=v;arr.push(r);renderAll();
+ const n=$('#qadd');n.focus();document.querySelector(`.lrow[data-id="${r.id}"]`)?.scrollIntoView({block:'nearest'})});
 P.addEventListener('keydown',e=>{
  if(e.key==='Enter'&&e.target.matches?.('.ncard[data-nid]')){e.preventDefault();noteEditor(e.target.dataset.nid);return}
+ if(e.key==='Enter'&&e.target.matches?.('.dcard[data-did]')){e.preventDefault();diaryEditor(e.target.dataset.did);return}
  const el=e.target,tr=el.closest('tr[data-id]');if(!tr||!el.dataset.k)return;
  const k=el.dataset.k,rows=[...P.querySelectorAll('tbody tr[data-id]')],i=rows.indexOf(tr);
  const move=d=>{const n=rows[i+d];if(n){const x=n.querySelector(`[data-k="${k}"]`);x.focus();if(x.select&&x.type==='text')x.select();return true}return false};
@@ -684,15 +791,18 @@ P.addEventListener('paste',e=>{
 });
 
 /* ---------- events: pass & tabs ---------- */
-const goTab=k=>{if(!k||k===S.tab)return;S.tab=k;view.q='';renderAll();window.scrollTo({top:Math.min(window.scrollY,$('#pass').offsetHeight+20)})};
+const goTab=k=>{if(!k||k===S.tab||!TABS.some(x=>x.k===k))return;S.tab=k;const g=groupOf(k);if(g.subs.length>1)S.sub[g.k]=k;view.q='';view.missing=false;renderAll();window.scrollTo({top:Math.min(window.scrollY,$('#pass').offsetHeight+20)})};
 $('#pass').addEventListener('click',e=>goTab(e.target.closest('[data-tab]')?.dataset.tab));
-$('#seg').addEventListener('click',e=>goTab(e.target.closest('[data-tab]')?.dataset.tab));
-$('#seg').addEventListener('keydown',e=>{if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;const i=TABS.findIndex(x=>x.k===S.tab),n=TABS[(i+(e.key==='ArrowRight'?1:TABS.length-1))%TABS.length].k;goTab(n);$(`.tab[data-tab="${n}"]`)?.focus()});
+const goGroup=gk=>{const g=GROUPS.find(x=>x.k===gk);if(!g)return;const k=g.subs.length>1?(S.sub[g.k]||g.subs[0]):g.subs[0];if(groupOf(S.tab)===g&&k===S.tab){window.scrollTo({top:0,behavior:reduce()?'auto':'smooth'});return}goTab(k)};
+$('#seg').addEventListener('click',e=>goGroup(e.target.closest('[data-group]')?.dataset.group));
+$('#bnav').addEventListener('click',e=>goGroup(e.target.closest('[data-group]')?.dataset.group));
+$('#seg').addEventListener('keydown',e=>{if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;const i=GROUPS.indexOf(groupOf(S.tab)),n=GROUPS[(i+(e.key==='ArrowRight'?1:GROUPS.length-1))%GROUPS.length].k;goGroup(n);$(`.tab[data-group="${n}"]`)?.focus()});
+$('#tripBar').addEventListener('click',()=>tripsSheet());
 
 /* ---------- sheet ---------- */
 const ov=$('#ov'),sh=$('#sheet');let lastFocus=null;
 function openSheet(html){lastFocus=document.activeElement;sh.innerHTML=html;ov.classList.add('show');sh.classList.add('show');requestAnimationFrame(()=>{ov.classList.add('open');sh.classList.add('open')});setTimeout(()=>sh.querySelector('input:not([type=radio]),button')?.focus({preventScroll:true}),60)}
-function closeSheet(){ov.classList.remove('open');sh.classList.remove('open');setTimeout(()=>{if(!sh.classList.contains('open')){ov.classList.remove('show');sh.classList.remove('show')}},220);lastFocus?.focus?.({preventScroll:true})}
+function closeSheet(){const f=onSheetClose;onSheetClose=null;ov.classList.remove('open');sh.classList.remove('open');setTimeout(()=>{if(!sh.classList.contains('open')){ov.classList.remove('show');sh.classList.remove('show')}},220);lastFocus?.focus?.({preventScroll:true});if(f)f()}
 ov.addEventListener('click',closeSheet);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&sh.classList.contains('open'))closeSheet()});
 
@@ -706,7 +816,7 @@ function tripsSheet(){
   <div class="acts" style="justify-content:flex-start"><button class="btn${Y.code?'':' pri'}" data-s="sync">${Y.code?'Sync settings':'Set up sync'}</button></div>
   <div class="sep"></div><h2 style="font-size:16px">Backup &amp; share</h2>
   <p class="note">Everything is stored only in this browser and works offline. Keep a backup before clearing browser data.</p>
-  <div class="acts" style="justify-content:flex-start"><button class="btn" data-s="text">Copy checklist as text</button><button class="btn" data-s="copyjson">Copy backup</button>${framed?'':'<button class="btn" data-s="dl">Download backup</button>'}<button class="btn" data-s="import">Import backup</button></div>
+  <div class="acts" style="justify-content:flex-start"><button class="btn" data-s="text">Copy checklist as text</button><button class="btn" data-s="copyjson">Copy backup</button>${framed?'':'<button class="btn" data-s="dl">Download backup</button>'}<button class="btn" data-s="import">Import backup</button>${(()=>{try{return Object.keys(localStorage).some(k=>k.startsWith('tripkit.backup.'))}catch(e){return false}})()?'<button class="btn" data-s="prebackup">Copy backup from before update</button>':''}</div>
   <p class="note" style="margin:14px 0 0">TripKit version ${APP_VERSION}</p>`);
 }
 function tripForm(t){
@@ -738,6 +848,7 @@ function doImport(txt){
   const clean=ts.filter(t=>t&&typeof t==='object').map(t=>{const o={id:uid(),name:String(t.name||'Imported trip'),from:String(t.from||''),to:String(t.to||''),via:String(t.via||''),start:String(t.start||''),end:String(t.end||''),kind:t.kind==='business'?'business':'vacation',scope:t.scope==='abroad'?'abroad':'domestic',home:String(t.home||'IDR').slice(0,3).toUpperCase(),rates:{}};
    for(const[k,v]of Object.entries(t.rates||{}))o.rates[String(k).slice(0,5)]=String(v);
    o.leg=t.leg==='back'?'back':'go';o.cols={};
+   o.diary=(Array.isArray(t.diary)?t.diary:[]).filter(d=>d&&typeof d==='object').map(d=>({id:uid(),date:String(d.date||'').slice(0,10),title:String(d.title||'').slice(0,200),text:String(d.text||'').slice(0,20000),rating:Math.max(0,Math.min(5,Math.round(num(d.rating)))),lesson:String(d.lesson||'').slice(0,500)}));
    o.notes=(Array.isArray(t.notes)?t.notes:[]).filter(n=>n&&typeof n==='object').map(n=>({id:uid(),title:String(n.title||'').slice(0,120),text:String(n.text||'').slice(0,5000),items:(Array.isArray(n.items)?n.items:[]).map(f=>({id:uid(),k:String(f?.k||'').slice(0,80),v:String(f?.v||'').slice(0,1000)}))}));
    for(const tab of ['pack','docs','plan','money'])o.cols[tab]=(Array.isArray(t.cols?.[tab])?t.cols[tab]:[]).filter(c=>/^c_[a-z0-9]{1,12}$/.test(c?.k)).map(c=>({k:c.k,l:String(c.l||'Column').slice(0,40),t:['num','date'].includes(c.t)?c.t:'text'}));
    for(const tab of ['pack','docs','plan','money'])o[tab]=(Array.isArray(t[tab])?t[tab]:[]).map(r=>{const n={id:uid()};colsFor(o,tab).forEach(c=>{if(c.t==='check')n[c.k]=!!r?.[c.k];else if(c.t!=='calc')n[c.k]=String(r?.[c.k]??'')});return n});
@@ -752,6 +863,7 @@ function asText(t){
  STAGES.concat([...new Set(t.docs.map(r=>r.stage).filter(s=>!STAGES.includes(s)))]).forEach(st=>{const a=t.docs.filter(r=>(r.stage||'Before departure')===st);if(a.length){L.push('','DOCUMENTS — '+st.toUpperCase());a.forEach(r=>L.push(box2(r)+r.name))}});
  if(t.plan.length){L.push('','ITINERARY');t.plan.slice().sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time)).forEach(r=>L.push(box(r)+[fmtD(r.date),r.time,r.name,r.area&&`(${r.area})`].filter(Boolean).join(' ')))}
  const nl=notesOf(t);if(nl.length){L.push('','NOTES');nl.forEach(n=>{L.push('— '+(n.title||'Note'));(n.items||[]).filter(f=>f.v).forEach(f=>L.push(`   ${f.k?f.k+': ':''}${f.v}`));if(n.text)L.push('   '+n.text.replace(/\n/g,'\n   '))})}
+ const dl=(t.diary||[]).slice().sort((a,b)=>String(a.date).localeCompare(String(b.date)));if(dl.length){L.push('','DIARY');dl.forEach(d=>{L.push(`— ${dayLabel(t,d.date)}${d.title?': '+d.title:''}${num(d.rating)?' '+'★'.repeat(num(d.rating)):''}`);if(d.text)L.push('   '+d.text.replace(/\n/g,'\n   '));if(d.lesson)L.push('   Lesson: '+d.lesson)})}
  const s=stats(t);L.push('',`MONEY — brought ${money(s.br,t.home)}, spent ${money(s.sp,t.home)}, left ${money(s.left,t.home)}`);
  return L.join('\n');
 }
@@ -762,7 +874,7 @@ sh.addEventListener('click',e=>{
  if(a==='close')closeSheet();
  else if(a==='new')tripForm(null);
  else if(a==='edit')tripForm(t);
- else if(a==='dup'){const c=JSON.parse(JSON.stringify(t));c.id=uid();c.name=t.name+' (copy)';['pack','docs','plan'].forEach(k=>c[k].forEach(r=>{r.id=uid();r.done=false;r.back=false}));c.money=[];c.leg='go';S.trips.push(c);S.cur=c.id;closeSheet();renderAll();toast('Trip duplicated — checks cleared')}
+ else if(a==='dup'){const c=JSON.parse(JSON.stringify(t));c.id=uid();c.name=t.name+' (copy)';['pack','docs','plan'].forEach(k=>c[k].forEach(r=>{r.id=uid();r.done=false;r.back=false}));c.money=[];c.diary=[];c.leg='go';S.trips.push(c);S.cur=c.id;closeSheet();renderAll();toast('Trip duplicated — checks cleared')}
  else if(a==='del'){openSheet(`<h2>Delete “${esc(t.name)}”?</h2><p class="note">This removes its checklists, itinerary and money records from this device.</p><div class="acts"><button class="btn ghost" data-s="close">Keep it</button><button class="btn pri" style="background:var(--stamp)" data-s="delyes">Delete trip</button></div>`)}
  else if(a==='delyes'){const i=S.trips.indexOf(t);S.trips.splice(i,1);if(!S.trips.length){const nt={id:uid(),name:'My next trip',from:'',to:'',start:'',end:'',kind:'vacation',scope:'domestic',home:t.home,rates:{},plan:[],money:[],...template('vacation','domestic')};S.trips.push(nt)}S.cur=S.trips[Math.max(0,i-1)].id;closeSheet();renderAll();save(true);
   toast('Trip deleted','Undo',()=>{S.trips.splice(i,0,t);S.cur=t.id;renderAll()})}
@@ -773,6 +885,10 @@ sh.addEventListener('click',e=>{
  else if(a==='tour')startTour();
  else if(a==='sync')syncSheet();
  else if(a.startsWith('ne-')||a.startsWith('ntpl-'))noteAction(a,b);
+ else if(a.startsWith('re-'))rowAction(a);
+ else if(a==='pl-go')pasteListGo();
+ else if(a.startsWith('dr-')||a.startsWith('de-'))diaryAction(a);
+ else if(a==='prebackup'){try{copy(localStorage.getItem(Object.keys(localStorage).find(k=>k.startsWith('tripkit.backup.'))),'Pre-update backup copied — paste it into Import backup to restore')}catch(e){toast('No pre-update backup on this device')}}
  else if(a.startsWith('sync-'))syncAction(a,b);
  else if(a==='file')$('#fileIn').click();
  else if(a==='doimport')doImport($('#imp').value);
@@ -793,19 +909,23 @@ function colsSheet(){
  <div class="acts"><button class="btn ghost" data-s="close">Done</button><button class="btn pri" data-s="coladd">Add column</button></div>`);
 }
 sh.addEventListener('input',e=>{const k=e.target.dataset?.colren;if(!k)return;const c=(trip().cols?.[S.tab]||[]).find(x=>x.k===k);if(c){c.l=e.target.value.slice(0,40)||'Column';save();renderPanel()}});
-sh.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.classList?.contains('ev')){e.preventDefault();const r=e.target.closest('.nrow').nextElementSibling;if(r)r.querySelector('.ev').focus();else sh.querySelector('[data-s=ne-save]').click();return}
+sh.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.dataset?.rk&&e.target.tagName==='INPUT'&&e.target.type!=='checkbox'){e.preventDefault();const f=[...sh.querySelectorAll('input[data-rk]:not([type=checkbox]),select[data-rk]')],i=f.indexOf(e.target);if(f[i+1])f[i+1].focus();else closeSheet();return}
+ if(e.key==='Enter'&&e.target.classList?.contains('ev')){e.preventDefault();const r=e.target.closest('.nrow').nextElementSibling;if(r)r.querySelector('.ev').focus();else sh.querySelector('[data-s=ne-save]').click();return}
  if(e.key==='Enter'&&e.target.id==='nc-name'){e.preventDefault();sh.querySelector('[data-s=coladd]').click()}});
 
 /* ---------- help + guided tour ---------- */
 function helpSheet(){
  openSheet(`<div class="help"><h2>How to use TripKit</h2><p class="note">Version ${APP_VERSION}</p>
  <div class="lead"><p>New here? A 1-minute tour points at each part of the screen.</p><button class="btn pri" data-s="tour">Start tour</button></div>
+ <h3>Getting around</h3><p>Four sections: <b>Checklist</b> (Packing and Documents), <b>Plan</b>, <b>Money</b> and <b>Journal</b> (Notes and Diary). On a phone they’re in the bar at the bottom; on a computer they’re tabs at the top. Tap the trip bar at the top of a phone screen to switch or edit trips.</p>
+ <p>On a phone, lists show as rows: tap the boxes to tick, tap an item to edit all its details, use the <b>Add</b> box (Enter keeps it ready for the next item) or <b>Paste list</b>. Need every column? Tap the <b>grid button</b> next to search for the spreadsheet.</p>
  <h3>1. Set up your trip</h3><p>Tap <b>Trips → + New trip</b>. Enter From, Transit via (optional), To, dates, purpose (vacation / business) and domestic / abroad. Leave “Prefill” on to get a ready-made packing and document list. Change any of it later in <b>Trips → Edit current</b>.</p>
  <h3>2. Pack and tick: Going</h3><p>In <b>Packing</b> and <b>Documents</b>, keep the switch on <b>Going</b> and tick the <b>Go</b> column as things go in your bag.</p>
  <h3>3. Coming home: Going home</h3><p>Before you return, switch to <b>Going home</b> and tick <b>Back</b>. Tap <b>Missing</b> to list everything you brought but haven’t packed back yet. Bought something on the trip? Add a row and tick only Back.</p>
  <h3>4. Documents by stage</h3><p>Chips group documents into Before departure, At departure, In transit, On arrival and Return trip. Type your own stage in “When needed” to make a new group. A red expiry date means it runs out within 6 months of your return.</p>
  <h3>5. Itinerary</h3><p>Add places with date, time, area and estimated cost. Sorted by date; tick places you visited. Date chips show one day at a time.</p>
  <h3>Notes</h3><p>The <b>Notes</b> tab keeps details as cards: hotel address and phone, contacts, flights, emergency numbers, Wi-Fi. Pick a template or start blank, add any fields you like. Each value has <b>Copy</b>; phone numbers get <b>Call</b> and addresses get <b>Map</b>. Tip: add the hotel address in the local language to show a taxi driver.</p>
+ <h3>Diary</h3><p><b>Journal → Diary</b>: write a few lines each day with a 1–5 rating. The day’s spending from Money is added automatically. Mark a <b>lesson for next trip</b> — lessons from earlier trips to the same destination show at the top of the diary when you plan again.</p>
  <h3>6. Money</h3><ul><li><b>Brought</b> = cash or budget you take; <b>Spent</b> = what you pay.</li><li>Use any currency code (CNY, SGD…) and set its rate once under Exchange rates — totals convert to your home currency, offline.</li><li>See what’s left, a per-day allowance and spending by category.</li></ul>
  <h3>7. Work like a spreadsheet</h3><ul><li>Tap any cell to type. <kbd>Enter</kbd> next row (adds one at the end), <kbd>Shift</kbd>+<kbd>Enter</kbd> up.</li><li>Copy rows from Google Sheets / Excel and paste into a cell to add many rows at once.</li><li>Tap a header to sort; use search, chips and “Hide done” to filter.</li><li>Tap <b>+</b> at the end of the headers to add your own column (text, number or date).</li><li>Delete with × at the end of a row — or <kbd>Ctrl</kbd>/<kbd>⌘</kbd>+<kbd>Backspace</kbd>. Every delete can be undone.</li></ul>
  <h3>8. Offline, backup and sharing</h3><ul><li>Everything is saved on this device only and works without internet once installed (Android: Chrome menu → Install app; iPhone: Share → Add to Home Screen).</li><li><b>Trips → Copy checklist as text</b> to send it on WhatsApp.</li><li><b>Trips → Download / Copy backup</b> before changing phones, then <b>Import backup</b> on the new one.</li></ul>
@@ -813,30 +933,35 @@ function helpSheet(){
  <div class="acts"><button class="btn" data-s="tour">Start tour</button><button class="btn pri" data-s="close">Got it</button></div></div>`);
 }
 const TOUR=[
- ['#tripsBtn','Your trips','Switch trips, create a new one, edit the route, dates and transit, and back up your data.'],
+ ['#tripBar,#tripsBtn','Your trips','Switch trips, create a new one, edit the route, dates and transit, set up sync and back up your data.'],
  ['.pass','Trip card','Route, dates and countdown. Tap any of the four meters to jump straight to that list.'],
- ['#seg','Five sections','Packing, Documents, Itinerary, Money and Notes — cards for hotel address, contacts, flights and Wi-Fi.'],
+ ['#bnav,#seg','Four sections','Checklist (packing + documents), Plan, Money and Journal (notes + diary).'],
+ ['.subseg','Two lists in one','Switch between Packing and Documents here. Journal works the same way for Notes and Diary.'],
  ['.legbar','Going or going home','Tick Go while packing at home. Before you return, switch to Going home and tap Missing to see anything not packed back yet.'],
- ['.chips','Quick filters','Filter by category (stage for documents, day for the itinerary). Type a new category in a row and its chip appears.'],
+ ['.chips','Quick filters','Filter by category (stage for documents, day for the itinerary). Type a new category and its chip appears.'],
+ ['#qaddf','Quick add','Type an item and press Enter — the box stays ready for the next one.'],
+ ['.list>.lrow:first-of-type .lck','Tick as you pack','Go = packed for the trip there. Back = packed for the trip home. Tap the item itself to edit all its details.'],
+ ['[data-act=pastelist]','Paste a list','Paste many lines at once — even rows copied from Google Sheets.'],
+ ['[data-act=gridtoggle]','Grid view','Need every column at once? This button switches to the spreadsheet grid, and back.'],
  ['table.g thead','Columns','Tap a header to sort. Tap + at the end to add your own column, like Weight or Booking ref.'],
  ['tbody tr:first-child td.ck','Tick as you pack','Go = packed for the trip there. Back = packed for the trip home.'],
  ['tbody tr:first-child [data-k=name]','Edit like a spreadsheet','Tap a cell and type. Enter moves to the next row or adds one. Paste rows copied from Google Sheets to add many at once.'],
  ['[data-act=add]','Add rows','Add anything you need. Delete with × at the end of a row — every delete can be undone.'],
- ['.meter[data-tab=money]','Money','Log what you bring and spend in any currency. Set exchange rates once in the Money tab; totals convert to your home currency.'],
  ['#helpBtn','Help anytime','Reopen this tour or read the full guide here. Everything is saved on this device and works offline.']];
+const visEls=sel=>[...document.querySelectorAll(sel)].filter(e=>e.getClientRects().length&&getComputedStyle(e).visibility!=='hidden');
 const tour={i:0,steps:[],on:false};
 const reduce=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 function startTour(){
  if(sh.classList.contains('open'))closeSheet();
  S.tab='pack';view.chip={};view.q='';view.missing=false;view.hide=false;renderAll();window.scrollTo(0,0);
- tour.steps=TOUR.filter(([sel])=>document.querySelector(sel));tour.i=0;tour.on=true;
+ tour.steps=TOUR.filter(([sel])=>visEls(sel).length);tour.i=0;tour.on=true;
  $('#tourBlock').hidden=false;$('#tourHi').hidden=false;$('#tourPop').hidden=false;
  addEventListener('resize',placeTour);addEventListener('scroll',placeTour,{passive:true});
  showStep(0);
 }
 function endTour(){tour.on=false;['#tourBlock','#tourHi','#tourPop'].forEach(x=>$(x).hidden=true);$('#tourPop').classList.remove('open');removeEventListener('resize',placeTour);removeEventListener('scroll',placeTour);S.toured=true;save(true);$('#helpBtn').focus({preventScroll:true})}
 function showStep(i){
- tour.i=i;const [sel,title,text]=tour.steps[i],n=tour.steps.length,el=document.querySelector(sel),pop=$('#tourPop');
+ tour.i=i;const [sel,title,text]=tour.steps[i],n=tour.steps.length,el=visEls(sel)[0]||document.querySelector(sel),pop=$('#tourPop');
  pop.classList.remove('open');
  pop.innerHTML=`<div class="dots">${tour.steps.map((_,j)=>`<i class="${j<=i?'on':''}"></i>`).join('')}</div><h4 id="tourT">${title}</h4><p>${text}</p>
   <div class="tf"><span>${i+1} of ${n}</span>${i<n-1?'<button class="btn ghost" data-t="skip">Skip</button>':''}${i?'<button class="btn" data-t="prev">Back</button>':''}<button class="btn pri" data-t="next">${i<n-1?'Next':'Done'}</button></div>`;
@@ -846,7 +971,7 @@ function showStep(i){
  setTimeout(()=>{placeTour();pop.classList.add('open');pop.querySelector('[data-t=next]').focus({preventScroll:true})},reduce()?0:320);
 }
 function placeTour(){
- if(!tour.on)return;const els=[...document.querySelectorAll(tour.steps[tour.i][0])];if(!els.length)return;
+ if(!tour.on)return;const els=visEls(tour.steps[tour.i][0]);if(!els.length)return;
  const rs=els.map(e=>e.getBoundingClientRect()),r={top:Math.min(...rs.map(x=>x.top)),bottom:Math.max(...rs.map(x=>x.bottom)),left:Math.min(...rs.map(x=>x.left)),right:Math.max(...rs.map(x=>x.right))};r.width=r.right-r.left;
  const pad=6,vw=innerWidth,vh=innerHeight,hi=$('#tourHi'),pop=$('#tourPop');
  const top=Math.max(4,r.top-pad),bot=Math.min(vh-4,r.bottom+pad),left=Math.max(4,r.left-pad),right=Math.min(vw-4,r.right+pad);
@@ -861,6 +986,154 @@ $('#tourPop').addEventListener('click',e=>{const t=e.target.closest('[data-t]')?
 document.addEventListener('keydown',e=>{if(!tour.on)return;
  if(e.key==='Escape'){e.preventDefault();endTour()}else if(e.key==='ArrowRight'){e.preventDefault();tour.i<tour.steps.length-1?showStep(tour.i+1):endTour()}else if(e.key==='ArrowLeft'&&tour.i){e.preventDefault();showStep(tour.i-1)}});
 $('#helpBtn').addEventListener('click',helpSheet);
+
+/* ---------- v9: section groups, phone list view, row editor, paste list, diary ---------- */
+const GROUPS=[
+ {k:'checklist',l:'Checklist',subs:['pack','docs'],ic:'<path d="M9 11l3 3 8-8"/><path d="M20 12v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/>'},
+ {k:'plan',l:'Plan',subs:['plan'],ic:'<path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>'},
+ {k:'money',l:'Money',subs:['money'],ic:'<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/><circle cx="16.5" cy="14.5" r="1"/>'},
+ {k:'journal',l:'Journal',subs:['notes','diary'],ic:'<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3V4z"/><path d="M5 17a3 3 0 0 1 3-3h11"/>'}];
+const groupOf=tab=>GROUPS.find(g=>g.subs.includes(tab))||GROUPS[0];
+const phoneMQ=matchMedia('(max-width: 720px)');
+const smallScreen=()=>phoneMQ.matches;
+const listMode=()=>smallScreen()&&!S.grid;
+const diaryOf=t=>t.diary||(t.diary=[]);
+function tabCount(t,s,k){if(k==='money')return t.money.length;if(k==='notes')return notesOf(t).length;if(k==='diary')return (t.diary||[]).length;return `${s[k].d}/${s[k].n}`}
+function subsegHTML(){
+ const g=groupOf(S.tab);if(g.subs.length<2)return '';const t=trip(),s=stats(t);
+ return `<div class="subseg" role="tablist" aria-label="${g.l}">${g.subs.map(k=>`<button role="tab" aria-selected="${k===S.tab}" class="${k===S.tab?'on':''}" data-tab="${k}">${TABS.find(x=>x.k===k).l}<small>${tabCount(t,s,k)}</small></button>`).join('')}</div>`;
+}
+function renderTripBar(){
+ const t=trip(),el=$('#tripBar');if(!el)return;
+ el.innerHTML=`<span class="tb"><small>${esc(t.name)} · ${t.kind==='business'?'Business':'Vacation'}${t.leg==='back'?' · Going home':''}</small><b>${esc(t.from||'—')} → ${esc(t.to||'—')}</b></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>`;
+ el.setAttribute('aria-label',`Trip: ${t.name}. Switch or edit trips`);
+}
+
+/* phone list rows */
+function subLine(t,tab,r){
+ const custom=colsFor(t,tab).filter(c=>c.custom&&String(r[c.k]||'').trim()).slice(0,2).map(c=>`${c.l}: ${r[c.k]}`);
+ if(tab==='pack')return [r.cat,r.bag,r.qty&&('×'+r.qty),r.note,...custom].filter(Boolean).join(' · ');
+ if(tab==='docs')return [r.stage,r.exp&&('expires '+fmtD(r.exp,{day:'numeric',month:'short',year:'numeric'})),r.note,...custom].filter(Boolean).join(' · ');
+ if(tab==='plan')return [r.area,num(r.cost)?('~'+r.cost):'',r.note,...custom].filter(Boolean).join(' · ');
+ if(tab==='money')return [fmtD(r.date,{day:'numeric',month:'short'}),r.cat,...custom].filter(Boolean).join(' · ');
+ return '';
+}
+const ckBtn=(r,k,label,act)=>`<button class="lck${act?' act':''}" data-act="chk" data-ck="${k}" aria-pressed="${!!r[k]}" aria-label="${label}: ${esc(r.name||'item')}"><span><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span><small>${label}</small></button>`;
+function listRows(t,tab,rows){
+ const ck=CK(tab,t),out=[];let lastDate=null;
+ const byDate=tab==='plan'&&(view.sort.plan||{}).k==='date';
+ for(const r of rows){
+  if(byDate&&(r.date||'')!==lastDate){lastDate=r.date||'';out.push(`<div class="lhead">${esc(lastDate?fmtD(lastDate):'No date')}</div>`)}
+  const name=String(r.name||'').trim(),sub=subLine(t,tab,r);
+  const expWarn=tab==='docs'&&r.exp&&t.end&&new Date(r.exp)<new Date(new Date(t.end).getTime()+182*864e5);
+  let left='',right='';
+  if(tab==='plan')left=`<span class="ltime${r.time?'':' none'}">${esc(r.time||'—')}</span>`;
+  if(tab==='money'){const h=conv(t,r.amt,r.cur),cur=(r.cur||t.home).toUpperCase(),inn=r.type==='Brought';
+   right=`<span class="lamt${inn?' in':''}${h===null&&num(r.amt)?' warn':''}"><b>${inn?'+':'−'}${esc(money(num(r.amt),cur))}</b>${cur!==t.home.toUpperCase()&&num(r.amt)?`<small>${h===null?'set rate':esc(money(h,t.home))}</small>`:''}</span>`}
+  const checks=tab==='pack'||tab==='docs'?ckBtn(r,'done','Go',ck==='done')+ckBtn(r,'back','Back',ck==='back'):tab==='plan'?ckBtn(r,'done','Visited',true):'';
+  out.push(`<div class="lrow${r[ck]&&tab!=='money'?' done':''}" data-id="${r.id}"><button class="lmain" data-act="redit" aria-label="Edit ${esc(name||'item')}">${left}<span class="ltx"><span class="lt${name?'':' empty'}">${esc(name||'No name yet')}</span>${sub?`<span class="ls${expWarn?' warn':''}">${esc(sub)}${expWarn?' — renew?':''}</span>`:''}</span>${right}</button>${checks}</div>`);
+ }
+ return out.join('');
+}
+
+/* row editor (phone) — edits save as you type, like the grid */
+let onSheetClose=null;
+const ITEM={pack:'item',docs:'document',plan:'place',money:'expense'};
+function rowEditor(id,isNew){
+ const t=trip(),tab=S.tab,r=t[tab].find(x=>x.id===id);if(!r)return;
+ const cols=colsFor(t,tab);
+ const checkLabel=k=>k==='back'?'Packed for the trip home (Back)':tab==='plan'?'Visited':'Packed / ready for the trip there (Go)';
+ const field=c=>{
+  if(c.t==='calc')return '';
+  if(c.t==='check')return `<label class="toggle rk"><input type="checkbox" data-rk="${c.k}"${r[c.k]?' checked':''}>${checkLabel(c.k)}</label>`;
+  if(c.t==='select')return `<div class="f"><label for="rk-${c.k}">${esc(c.l)}</label><select id="rk-${c.k}" data-rk="${c.k}">${c.opts.map(o=>`<option${o===r[c.k]?' selected':''}>${o}</option>`).join('')}</select></div>`;
+  const type=c.t==='date'?'date':c.t==='time'?'time':'text';
+  return `<div class="f"><label for="rk-${esc(c.k)}">${esc(c.l)}</label><input id="rk-${esc(c.k)}" type="${type}" data-rk="${esc(c.k)}" value="${esc(r[c.k]??'')}"${c.t==='num'?' inputmode="decimal"':''}${c.list?` list="dl-${tab}-${c.k}"`:''} autocomplete="off" enterkeyhint="next"></div>`};
+ const first=cols.find(c=>c.k===FIRST[tab]),rest=cols.filter(c=>c!==first&&c.t!=='check'),checks=cols.filter(c=>c.t==='check');
+ openSheet(`<h2>${isNew?'Add':'Edit'} ${ITEM[tab]}</h2>${field(first)}${rest.map(field).join('')}${checks.length?`<div style="display:flex;flex-wrap:wrap">${checks.map(field).join('')}</div>`:''}
+  <div class="acts"><button class="btn danger" data-s="re-del" style="margin-right:auto">Delete</button><button class="btn pri" data-s="re-done">Done</button></div>`);
+ sh.dataset.rid=id;
+ onSheetClose=()=>{const arr=trip()[tab],i=arr.findIndex(x=>x.id===id);
+  if(isNew&&i>=0){const x=arr[i];if(!String(x[FIRST[tab]]||'').trim()&&!(tab==='money'&&num(x.amt)))arr.splice(i,1)}
+  renderAll()};
+}
+function rowEdit(e){const el=e.target,k=el.dataset?.rk;if(!k)return;const r=trip()[S.tab]?.find(x=>x.id===sh.dataset.rid);if(!r)return;r[k]=el.type==='checkbox'?el.checked:el.value;save()}
+sh.addEventListener('input',rowEdit);sh.addEventListener('change',rowEdit);
+function rowAction(a){
+ const tab=S.tab,arr=trip()[tab],id=sh.dataset.rid;
+ if(a==='re-done'){closeSheet();return}
+ if(a==='re-del'){const i=arr.findIndex(x=>x.id===id);onSheetClose=null;closeSheet();if(i<0)return;const [r]=arr.splice(i,1);renderAll();toast(`Deleted “${(r.name||'row').slice(0,28)}”`,'Undo',()=>{arr.splice(i,0,r);renderAll()})}
+}
+function pasteListSheet(){
+ const t=trip(),tab=S.tab,cols=colsFor(t,tab).filter(c=>c.t!=='check'&&c.t!=='calc'),start=cols.findIndex(c=>c.k===FIRST[tab]);
+ openSheet(`<h2>Paste a list</h2><p class="note">One ${ITEM[tab]} per line. Rows copied from Google Sheets or Excel fill these columns in order: ${cols.slice(start).map(c=>esc(c.l)).join(', ')}.</p>
+  <div class="f"><label for="pl-text">List</label><textarea id="pl-text" placeholder="Passport&#10;Laptop charger&#10;Umbrella"></textarea></div>
+  <div class="acts"><button class="btn ghost" data-s="close">Cancel</button><button class="btn pri" data-s="pl-go">Add rows</button></div>`);
+}
+function pasteListGo(){
+ const t=trip(),tab=S.tab,arr=t[tab],cols=colsFor(t,tab).filter(c=>c.t!=='check'&&c.t!=='calc'),start=cols.findIndex(c=>c.k===FIRST[tab]);
+ const lines=($('#pl-text').value||'').replace(/\r/g,'').split('\n').filter(l=>l.trim());if(!lines.length){$('#pl-text').focus();return}
+ const added=[];let from=arr.at(-1)||null;
+ for(const line of lines){const r=newRow(tab,from);line.split('\t').forEach((v,j)=>{const c=cols[start+j];if(!c)return;v=v.trim();
+  if(c.t==='select'){const o=c.opts.find(o=>o.toLowerCase()===v.toLowerCase());if(o)r[c.k]=o}else if(c.t==='num')r[c.k]=String(num(v)||'');else r[c.k]=v});
+  arr.push(r);added.push(r.id);from=r}
+ closeSheet();renderAll();
+ toast(`Added ${added.length} row${added.length>1?'s':''}`,'Undo',()=>{for(const id of added){const i=arr.findIndex(x=>x.id===id);if(i>=0)arr.splice(i,1)}renderAll()});
+}
+
+/* diary */
+function daySpent(t,date){let s=0,miss=false;for(const r of t.money){if(r.type==='Brought'||!date||r.date!==date)continue;const v=conv(t,r.amt,r.cur);if(v===null){if(num(r.amt))miss=true}else s+=v}return {s,miss}}
+function dayLabel(t,d){if(!d)return 'No date';let n='';if(t.start){const k=Math.round((new Date(d+'T00:00')-new Date(t.start+'T00:00'))/864e5)+1;const e=t.end?Math.round((new Date(t.end+'T00:00')-new Date(t.start+'T00:00'))/864e5)+1:99;if(k>=1&&k<=e)n=`Day ${k} · `}return n+fmtD(d)}
+const starsHTML=n=>`<span class="stars" aria-label="Rating ${n} of 5">${[1,2,3,4,5].map(i=>`<i class="${i<=n?'on':''}" aria-hidden="true">★</i>`).join('')}</span>`;
+function lessonsFor(t){
+ const own=(t.diary||[]).filter(d=>String(d.lesson||'').trim()).map(d=>({text:d.lesson,from:''}));
+ const dest=String(t.to||'').trim().toLowerCase();
+ const past=dest?S.trips.filter(x=>x.id!==t.id&&String(x.to||'').trim().toLowerCase()===dest).flatMap(x=>(x.diary||[]).filter(d=>String(d.lesson||'').trim()).map(d=>({text:d.lesson,from:x.name}))):[];
+ return {own,past};
+}
+function diaryCard(t,d){
+ const sp=daySpent(t,d.date);
+ return `<article class="dcard" data-did="${esc(d.id)}" tabindex="0" aria-label="${esc(d.title||dayLabel(t,d.date))}">
+  <header><span class="dd">${esc(dayLabel(t,d.date))}</span>${num(d.rating)?starsHTML(num(d.rating)):''}</header>
+  <h3>${esc(d.title||'Untitled day')}</h3>${d.text?`<p>${esc(d.text)}</p>`:''}
+  ${d.lesson||sp.s>0?`<div class="dchips">${d.lesson?`<span class="lesson">Lesson · ${esc(d.lesson)}</span>`:''}${sp.s>0?`<span>Spent ${esc(money(sp.s,t.home))}${sp.miss?' +':''}</span>`:''}</div>`:''}
+  <div class="dacts"><button class="nedit" data-act="dedit" aria-label="Edit entry">Edit</button><button class="nedit ndel" data-act="ddel" aria-label="Delete entry">Delete</button></div>
+ </article>`;
+}
+function renderDiary(){
+ const t=trip(),all=diaryOf(t),q=view.q.trim().toLowerCase();
+ const list=all.slice().sort((a,b)=>String(b.date||'').localeCompare(String(a.date||'')));
+ const shown=q?list.filter(d=>[d.title,d.text,d.lesson].join(' ').toLowerCase().includes(q)):list;
+ const L=lessonsFor(t),n=L.own.length+L.past.length;
+ const lessons=n?`<section class="lessons" aria-label="Lessons for next trip"><div class="lh"><b>Lessons for next trip</b><span>${n}</span></div><ul>${L.past.slice(0,6).map(x=>`<li>${esc(x.text)}<small>from ${esc(x.from)}</small></li>`).join('')}${L.own.map(x=>`<li>${esc(x.text)}</li>`).join('')}</ul></section>`:'';
+ $('#panel').innerHTML=`${subsegHTML()}<div class="tools"><input class="search" id="q" type="search" placeholder="Search diary…" value="${esc(view.q)}" aria-label="Search diary"><button class="btn pri" data-act="dnew">+ New entry</button></div>
+  ${lessons}${shown.length?`<div class="dcards">${shown.map(d=>diaryCard(t,d)).join('')}</div>`:all.length?'<div class="empty">No entries match your search.</div>':
+  `<div class="nempty"><p>Write a few lines each day — what worked, what didn’t, what you’d do differently. Mark a <b>lesson</b> and it shows up here when you plan your next trip to ${esc(t.to||'the same place')}.</p><div class="tplrow"><button class="btn pri" data-act="dnew">+ Write today’s entry</button></div></div>`}`;
+}
+function defaultDiaryDate(t){const d=todayISO();if(t.start&&t.end&&d>=t.start&&d<=t.end)return d;if(t.start&&d<t.start)return t.start;return d}
+function diaryEditor(id){
+ const t=trip(),d=id?diaryOf(t).find(x=>x.id===id):{date:defaultDiaryDate(t),title:'',text:'',rating:0,lesson:''};if(!d)return;
+ const r=num(d.rating);
+ openSheet(`<h2>${id?'Edit entry':'New diary entry'}</h2>
+  <div class="f"><label for="de-title">Title</label><input id="de-title" value="${esc(d.title||'')}" placeholder="e.g. Client kickoff in Futian" autocomplete="off"></div>
+  <div class="row2"><div class="f"><label for="de-date">Date</label><input id="de-date" type="date" value="${esc(d.date||'')}"></div>
+  <div class="f"><label id="de-rl">How was the day?</label><div class="rate5" role="group" aria-labelledby="de-rl">${[1,2,3,4,5].map(i=>`<button type="button" class="${i<=r?'on':''}" data-s="dr-${i}" aria-pressed="${i===r}" aria-label="${i} of 5">★</button>`).join('')}</div></div></div>
+  <div class="f"><label for="de-text">What happened</label><textarea id="de-text" placeholder="Where you went, who you met, what worked…">${esc(d.text||'')}</textarea></div>
+  <div class="f"><label for="de-lesson">Lesson for next trip (optional)</label><input id="de-lesson" value="${esc(d.lesson||'')}" placeholder="e.g. Turn on Alipay transport QR before landing" autocomplete="off"></div>
+  <div class="acts">${id?'<button class="btn danger" data-s="de-del" style="margin-right:auto">Delete</button>':''}<button class="btn ghost" data-s="close">Cancel</button><button class="btn pri" data-s="de-save">Save</button></div>`);
+ sh.dataset.did=id||'';sh.dataset.rating=String(r);
+}
+function diaryAction(a){
+ const t=trip(),list=diaryOf(t),id=sh.dataset.did;
+ if(a.startsWith('dr-')){const n=+a.slice(3),cur=+sh.dataset.rating||0,v=n===cur?0:n;sh.dataset.rating=String(v);sh.querySelectorAll('.rate5 button').forEach((b,i)=>{b.classList.toggle('on',i<v);b.setAttribute('aria-pressed',String(i+1===v))});return}
+ if(a==='de-save'){
+  const o={date:$('#de-date').value,title:$('#de-title').value.trim(),text:$('#de-text').value.trim(),rating:+sh.dataset.rating||0,lesson:$('#de-lesson').value.trim()};
+  if(id){const d=list.find(x=>x.id===id);if(d)Object.assign(d,o)}
+  else{if(!o.title&&!o.text&&!o.lesson){closeSheet();return}list.push({id:uid(),...o})}
+  closeSheet();renderAll();toast(id?'Entry saved':'Entry added');return}
+ if(a==='de-del')delDiary(id,true);
+}
+function delDiary(id,fromSheet){const list=diaryOf(trip()),i=list.findIndex(x=>x.id===id);if(i<0)return;const [d]=list.splice(i,1);if(fromSheet)closeSheet();renderAll();toast(`Deleted “${(d.title||'entry').slice(0,28)}”`,'Undo',()=>{list.splice(i,0,d);renderAll()})}
 
 /* ---------- toast ---------- */
 let toastT=0,toastFn=null;
@@ -1007,6 +1280,7 @@ async function syncAction(a,btn){
 $('#status').addEventListener('click',()=>{if(Y.code)syncSheet();else tripsSheet()});
 setInterval(()=>{if(!document.hidden&&navigator.onLine)scheduleSync(0)},20000);
 
+phoneMQ.addEventListener?.('change',()=>renderAll());
 renderAll();setStatus();scheduleSync(800);
 if(!S.toured){S.toured=true;save(true);setTimeout(()=>toast('New here? Take a 1-minute tour','Start tour',startTour),900)}
 }
