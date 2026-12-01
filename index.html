@@ -378,7 +378,7 @@ table.g{border-collapse:separate;border-spacing:0;width:100%;min-width:640px}
    e.g. const SYNC_URL = 'https://tripkit-sync.yourname.workers.dev';
    Leave empty to type it inside the app instead (Trips → Sync between devices). */
 const SYNC_URL = 'https://tripkit-sync.qitmahendra.workers.dev';
-const APP_VERSION = '9';
+const APP_VERSION = '10';
 
 const KEY='tripkit.v1';
 const $=s=>document.querySelector(s);
@@ -395,7 +395,7 @@ const COLS={
  pack:[{k:'done',t:'check',l:'Go'},{k:'back',t:'check',l:'Back'},{k:'name',l:'Item',w:180},{k:'cat',l:'Category',list:['Clothes','Toiletries','Electronics','Health','Work','Essentials','Misc'],w:120},{k:'qty',l:'Qty',t:'num',w:64},{k:'bag',l:'Bag',list:['Carry-on','Checked','Backpack','Wear it'],w:110},{k:'note',l:'Notes',w:160}],
  docs:[{k:'done',t:'check',l:'Go'},{k:'back',t:'check',l:'Back'},{k:'name',l:'Document / task',w:220},{k:'stage',l:'When needed',list:STAGES,w:150},{k:'exp',l:'Expires',t:'date',w:140},{k:'note',l:'Number / notes',w:170}],
  plan:[{k:'done',t:'check'},{k:'date',l:'Date',t:'date',w:140},{k:'time',l:'Time',t:'time',w:104},{k:'name',l:'Place / activity',w:200},{k:'area',l:'Area / address',w:150},{k:'cost',l:'Est. cost',t:'num',w:100},{k:'note',l:'Notes',w:150}],
- money:[{k:'date',l:'Date',t:'date',w:140},{k:'name',l:'Description',w:180},{k:'type',l:'Type',t:'select',opts:['Spent','Brought'],w:104},{k:'cat',l:'Category',list:MCATS,w:120},{k:'amt',l:'Amount',t:'num',w:110},{k:'cur',l:'Cur',w:70,list:['IDR','CNY','SGD','USD','JPY','EUR','MYR','THB','HKD']},{k:'home',l:'In home cur',t:'calc',w:130}]
+ money:[{k:'date',l:'Date',t:'date',w:140},{k:'name',l:'Description',w:180},{k:'type',l:'Type',t:'select',opts:['Spent','Brought'],w:104},{k:'cat',l:'Category',list:MCATS,w:120},{k:'amt',l:'Amount',t:'num',w:110},{k:'cur',l:'Cur',w:70,list:['IDR','CNY','SGD','USD','JPY','EUR','MYR','THB','HKD']},{k:'rate',l:'Rate',t:'num',w:96},{k:'paid',l:'Charged (home)',t:'num',w:130},{k:'home',l:'In home cur',t:'calc',w:130}]
 };
 const CK=(tab,t=trip())=>tab==='plan'?'done':(t.leg==='back'?'back':'done');
 function colsFor(t,tab){const base=COLS[tab],cu=(t.cols?.[tab]||[]).map(c=>({k:c.k,l:c.l,t:c.t==='num'||c.t==='date'?c.t:undefined,w:120,custom:true}));return tab==='money'?[...base.slice(0,-1),...cu,base.at(-1)]:[...base,...cu]}
@@ -477,13 +477,20 @@ const trip=()=>S.trips.find(t=>t.id===S.cur)||S.trips[0];
 /* ---------- formatting ---------- */
 const fmtD=(iso,o={weekday:'short',day:'numeric',month:'short'})=>{if(!iso)return '';const d=new Date(iso+'T00:00');return isNaN(d)?iso:d.toLocaleDateString(undefined,o)};
 function money(n,cur){cur=(cur||'IDR').toUpperCase();const zero=['IDR','JPY','KRW','VND'].includes(cur);try{return new Intl.NumberFormat(undefined,{style:'currency',currency:cur,maximumFractionDigits:zero?0:2,minimumFractionDigits:0}).format(n)}catch(e){return cur+' '+Math.round(n).toLocaleString()}}
+/* Rates change every day, so each expense keeps its own: the exact amount charged (card statement) wins,
+   then the rate saved on the expense, then the trip's default rate for that currency. */
+const convRow=(t,r)=>{if(num(r.paid)>0)return num(r.paid);const cur=(r.cur||t.home).toUpperCase();if(cur===t.home.toUpperCase())return num(r.amt);const rate=num(r.rate)||num(t.rates?.[cur]);return rate?num(r.amt)*rate:null};
+function autoRate(t,r,prevCur){const cur=String(r.cur||'').toUpperCase(),home=String(t.home||'').toUpperCase();
+ const changed=prevCur!=null&&String(prevCur).toUpperCase()!==cur;
+ if(!changed&&String(r.rate??'').trim())return; // keep the rate this expense already has
+ r.rate=cur&&cur!==home?String(t.rates?.[cur]??'').trim():''}
 const conv=(t,amt,cur)=>{cur=(cur||t.home).toUpperCase();if(cur===t.home.toUpperCase())return num(amt);const r=num(t.rates?.[cur]);return r?num(amt)*r:null};
 
 /* ---------- stats ---------- */
 function stats(t){
  const c=(a,k)=>({d:a.filter(r=>r[k]).length,n:a.length});
  let br=0,sp=0,miss=false;const cats={};
- for(const r of t.money){const v=conv(t,r.amt,r.cur);if(v===null){if(num(r.amt))miss=true;continue}
+ for(const r of t.money){const v=convRow(t,r);if(v===null){if(num(r.amt))miss=true;continue}
   if(r.type==='Brought')br+=v;else{sp+=v;const k=r.cat||'Other';cats[k]=(cats[k]||0)+v}}
  const mi=a=>a.filter(r=>r.done&&!r.back).length;
  return {pack:c(t.pack,CK('pack',t)),docs:c(t.docs,CK('docs',t)),plan:c(t.plan,'done'),missPack:mi(t.pack),missDocs:mi(t.docs),br,sp,left:br-sp,cats,miss};
@@ -552,7 +559,7 @@ function rowsFor(tab){
 function cellHTML(tab,c,r,t){
  const v=r[c.k]??'';
  if(c.t==='check')return `<td class="ck${c.k==='back'?' ck2':''}"><button class="chk" data-act="chk" data-ck="${c.k}" aria-pressed="${!!r[c.k]}" aria-label="${c.l||'Done'}"><span><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span></button></td>`;
- if(c.t==='calc'){const h=conv(t,r.amt,r.cur);return `<td class="calc${h===null&&num(r.amt)?' warn':''}" data-calc="${r.id}">${h===null?(num(r.amt)?'Set rate':''):(num(r.amt)?esc(money(h,t.home)):'')}</td>`}
+ if(c.t==='calc'){const h=convRow(t,r);return `<td class="calc${h===null&&num(r.amt)?' warn':''}" data-calc="${r.id}">${h===null?(num(r.amt)?'Set rate':''):(num(r.amt)?esc(money(h,t.home)):'')}</td>`}
  if(c.t==='select')return `<td><select data-k="${c.k}" aria-label="${esc(c.l)}">${c.opts.map(o=>`<option${o===v?' selected':''}>${o}</option>`).join('')}</select></td>`;
  const type=c.t==='date'?'date':c.t==='time'?'time':'text';
  const warn=c.k==='exp'&&v&&t.end&&new Date(v)<new Date(new Date(t.end).getTime()+182*864e5);
@@ -606,6 +613,7 @@ function legHTML(t,tab,s){
 return `<div class="legbar"><div class="seg2 leg" role="group" aria-label="Which way"><button class="${t.leg!=='back'?'on':''}" data-leg="go">Going</button><button class="${t.leg==='back'?'on':''}" data-leg="back">Going home</button></div>${t.leg==='back'?`<button class="chip miss${view.missing?' on':''}" data-act="missing">Missing${nMiss?`<small>${nMiss}</small>`:''}</button><span class="hint">${nMiss?`${nMiss} brought but not packed back yet`:'Everything you brought is packed back'}</span>`:'<span class="hint">Tick <b>Go</b> now, <b>Back</b> when packing to return</span>'}</div>`;
 }
 function progText(tab,s){const o=s[tab],w={pack:'packed',docs:'ready',plan:'visited'}[tab]+(tab!=='plan'&&trip().leg==='back'?' for the trip home':'');return o.n?`${o.d} of ${o.n} ${w}${o.d===o.n?' — all set':''}`:''}
+function unlocked(t){const home=String(t.home||'').toUpperCase();return t.money.filter(r=>{const c=String(r.cur||'').toUpperCase();return c&&c!==home&&!num(r.rate)&&!num(r.paid)&&num(r.amt)&&num(t.rates?.[c])})}
 function moneySummary(t,s){
  const used=s.br?Math.min(100,s.sp/s.br*100):0;
  const cats=Object.entries(s.cats).sort((a,b)=>b[1]-a[1]);const max=cats[0]?.[1]||1;
@@ -616,8 +624,9 @@ function moneySummary(t,s){
   <div class="kpi"><span>Spent</span><b>${esc(money(s.sp,t.home))}</b></div>
   <div class="kpi${s.left<0?' neg':''}"><span>${s.left<0?'Over budget':'Left'}${dd&&s.left>0?` · ~${esc(money(s.left/dd,t.home))}/day`:''}</span><b>${esc(money(Math.abs(s.left),t.home))}</b><div class="bar"><i style="width:${used.toFixed(1)}%"></i></div></div></div>
   <div class="mgrid"><div class="box"><h3>Spent by category</h3>${cats.length?cats.map(([k,v])=>`<div class="cat"><span>${esc(k)}</span><b>${esc(money(v,t.home))}</b><div class="bar"><i style="width:${(v/max*100).toFixed(1)}%"></i></div></div>`).join(''):'<p class="note">Add a “Spent” row to see where money goes.</p>'}</div>
-  <div class="box"><h3>Exchange rates</h3>${curs.length?curs.map(c=>`<div class="rate${num(t.rates?.[c])?'':' miss'}">1 ${esc(c)} = <input data-rate="${esc(c)}" inputmode="decimal" value="${esc(t.rates?.[c]??'')}" aria-label="Rate for ${esc(c)}"> ${esc(t.home)}</div>`).join(''):'<p class="note">Use another currency in the Cur column and set its rate here.</p>'}
-  <p class="note">Home currency: ${esc(t.home)}. Rates are yours to set — they work offline.</p></div></div>`;
+  <div class="box"><h3>Today’s rates</h3>${curs.length?curs.map(c=>`<div class="rate${num(t.rates?.[c])?'':' miss'}">1 ${esc(c)} = <input data-rate="${esc(c)}" inputmode="decimal" value="${esc(t.rates?.[c]??'')}" aria-label="Today's rate for ${esc(c)}"> ${esc(t.home)}</div>`).join(''):'<p class="note">Use another currency in the Cur column and set its rate here.</p>'}
+  ${(()=>{const n=unlocked(t).length;return n?`<button class="btn" data-act="lockrates" style="margin:4px 0 6px">Lock today’s rate into ${n} earlier expense${n>1?'s':''}</button>`:''})()}
+  <p class="note">New expenses keep the rate of the day they’re added — edit it on the expense, or type the exact amount from your card statement in “Charged”. Changing a rate here never changes expenses that already have their own.</p></div></div>`;
 }
 function renderAll(){renderPass();renderTabs();renderPanel();save()}
 function refreshStats(){renderPass();renderTabs();const t=trip(),s=stats(t);const lb=$('.legbar');if(lb)lb.outerHTML=legHTML(t,S.tab,s);const p=$('#prog');if(p)p.textContent=progText(S.tab,s);if(S.tab==='money'){const ms=$('#msum'),a=document.activeElement,rk=a?.dataset?.rate;ms.innerHTML=moneySummary(t,s);if(rk){const el=ms.querySelector(`[data-rate="${CSS.escape(rk)}"]`);if(el){el.focus();el.setSelectionRange(el.value.length,el.value.length)}}}}
@@ -695,7 +704,7 @@ function newRow(tab,from){
  const t=trip(),r={id:uid()};colsFor(t,tab).forEach(c=>{if(c.t!=='calc')r[c.k]=c.t==='check'?false:''});
  const g=GROUP[tab];if(view.chip[tab])r[g]=view.chip[tab];
  if(tab==='plan')r.date=from?.date||view.chip.plan||t.start||'';
- if(tab==='money'){r.date=from?.date||todayISO();r.type=view.chip.money||'Spent';r.cur=from?.cur||(t.money.at(-1)?.cur)||t.home}
+ if(tab==='money'){r.date=from?.date||todayISO();r.type=view.chip.money||'Spent';r.cur=from?.cur||(t.money.at(-1)?.cur)||t.home;r.rate='';r.paid='';autoRate(t,r,null)}
  if(tab==='docs'&&!r.stage)r.stage=from?.stage||'Before departure';
  if(tab==='pack'&&from){r.cat=r.cat||from.cat;r.bag=from.bag}
  return r;
@@ -721,7 +730,9 @@ P.addEventListener('input',e=>{
  if(el.dataset.rate){const t=trip();t.rates=t.rates||{};t.rates[el.dataset.rate]=el.value;save();updCalcs();refreshStats();return}
  const tr=el.closest('tr[data-id]');if(!tr||!el.dataset.k)return;
  const r=trip()[S.tab].find(x=>x.id===tr.dataset.id);if(!r)return;
- r[el.dataset.k]=el.value;save();
+ const prev=r[el.dataset.k];r[el.dataset.k]=el.value;
+ if(S.tab==='money'&&el.dataset.k==='cur'){autoRate(trip(),r,prev);const ri=tr.querySelector('[data-k=rate]');if(ri)ri.value=r.rate??''}
+ save();
  if(S.tab==='money'){updCalcs();refreshStats()}
  if(S.tab==='docs'&&el.dataset.k==='exp')el.closest('td').classList.toggle('exp-warn',!!el.value&&new Date(el.value)<new Date(new Date(trip().end).getTime()+182*864e5));
 });
@@ -730,13 +741,14 @@ P.addEventListener('change',e=>{
  if(el.id==='hide'){view.hide=el.checked;renderPanel();return}
  if(el.dataset.k&&el.closest('tr[data-id]')){renderPass();renderTabs();refreshSide()}
 });
-function updCalcs(){const t=trip();document.querySelectorAll('[data-calc]').forEach(td=>{const r=t.money.find(x=>x.id===td.dataset.calc);if(!r)return;const h=conv(t,r.amt,r.cur);td.textContent=h===null?(num(r.amt)?'Set rate':''):(num(r.amt)?money(h,t.home):'');td.classList.toggle('warn',h===null&&!!num(r.amt))})}
+function updCalcs(){const t=trip();document.querySelectorAll('[data-calc]').forEach(td=>{const r=t.money.find(x=>x.id===td.dataset.calc);if(!r)return;const h=convRow(t,r);td.textContent=h===null?(num(r.amt)?'Set rate':''):(num(r.amt)?money(h,t.home):'');td.classList.toggle('warn',h===null&&!!num(r.amt))})}
 P.addEventListener('click',e=>{
  const b=e.target.closest('button,th[data-sort]');if(!b)return;
  if(b.dataset.chip!==undefined){view.chip[S.tab]=b.dataset.chip;renderPanel();return}
  if(b.dataset.sort){const k=b.dataset.sort,cur=view.sort[S.tab];view.sort[S.tab]=!cur||cur.k!==k?{k,d:1}:cur.d===1?{k,d:-1}:null;view.resort[trip().id+':'+S.tab]=true;renderPanel();return}
  if(b.dataset.tab){goTab(b.dataset.tab);return}
  const act=b.dataset.act,tr=b.closest('tr[data-id],.lrow[data-id]');
+ if(act==='lockrates'){const t=trip(),rows=unlocked(t);rows.forEach(r=>r.rate=String(t.rates[String(r.cur).toUpperCase()]));renderAll();toast(`Locked today’s rate into ${rows.length} expense${rows.length>1?'s':''}`,'Undo',()=>{rows.forEach(r=>r.rate='');renderAll()});return}
  if(act==='gridtoggle'){S.grid=!S.grid;renderPanel();save();return}
  if(act==='redit'&&tr){rowEditor(tr.dataset.id);return}
  if(act==='radd'){const t=trip(),arr=t[S.tab],r=newRow(S.tab,arr.at(-1)||null);arr.push(r);save();rowEditor(r.id,true);return}
@@ -786,7 +798,7 @@ P.addEventListener('paste',e=>{
   let r;if(first){r=arr[at];first=false}else{r=newRow(tab,arr[at]);arr.splice(++at,0,r)}
   line.split('\t').forEach((v,j)=>{const c=cols[start+j];if(!c)return;v=v.trim();
    if(c.t==='select'){const o=c.opts.find(o=>o.toLowerCase()===v.toLowerCase());if(o)r[c.k]=o}
-   else if(c.t==='num')r[c.k]=String(num(v)||'');else r[c.k]=v});n++}
+   else if(c.t==='num')r[c.k]=String(num(v)||'');else r[c.k]=v});if(tab==='money')autoRate(t,r,null);n++}
  renderAll();toast(`Pasted ${n} row${n>1?'s':''}`);
 });
 
@@ -926,7 +938,7 @@ function helpSheet(){
  <h3>5. Itinerary</h3><p>Add places with date, time, area and estimated cost. Sorted by date; tick places you visited. Date chips show one day at a time.</p>
  <h3>Notes</h3><p>The <b>Notes</b> tab keeps details as cards: hotel address and phone, contacts, flights, emergency numbers, Wi-Fi. Pick a template or start blank, add any fields you like. Each value has <b>Copy</b>; phone numbers get <b>Call</b> and addresses get <b>Map</b>. Tip: add the hotel address in the local language to show a taxi driver.</p>
  <h3>Diary</h3><p><b>Journal → Diary</b>: write a few lines each day with a 1–5 rating. The day’s spending from Money is added automatically. Mark a <b>lesson for next trip</b> — lessons from earlier trips to the same destination show at the top of the diary when you plan again.</p>
- <h3>6. Money</h3><ul><li><b>Brought</b> = cash or budget you take; <b>Spent</b> = what you pay.</li><li>Use any currency code (CNY, SGD…) and set its rate once under Exchange rates — totals convert to your home currency, offline.</li><li>See what’s left, a per-day allowance and spending by category.</li></ul>
+ <h3>6. Money</h3><ul><li><b>Brought</b> = cash or budget you take; <b>Spent</b> = what you pay.</li><li>Use any currency code (CNY, SGD…). Set <b>Today’s rates</b> once; each new expense keeps the rate of the day it was added, so later changes don’t rewrite past spending. Edit an expense’s <b>Rate</b>, or type the exact amount from your card statement in <b>Charged</b> — that wins over any rate.</li><li>See what’s left, a per-day allowance and spending by category.</li></ul>
  <h3>7. Work like a spreadsheet</h3><ul><li>Tap any cell to type. <kbd>Enter</kbd> next row (adds one at the end), <kbd>Shift</kbd>+<kbd>Enter</kbd> up.</li><li>Copy rows from Google Sheets / Excel and paste into a cell to add many rows at once.</li><li>Tap a header to sort; use search, chips and “Hide done” to filter.</li><li>Tap <b>+</b> at the end of the headers to add your own column (text, number or date).</li><li>Delete with × at the end of a row — or <kbd>Ctrl</kbd>/<kbd>⌘</kbd>+<kbd>Backspace</kbd>. Every delete can be undone.</li></ul>
  <h3>8. Offline, backup and sharing</h3><ul><li>Everything is saved on this device only and works without internet once installed (Android: Chrome menu → Install app; iPhone: Share → Add to Home Screen).</li><li><b>Trips → Copy checklist as text</b> to send it on WhatsApp.</li><li><b>Trips → Download / Copy backup</b> before changing phones, then <b>Import backup</b> on the new one.</li></ul>
  <h3>9. Sync between devices</h3><ul><li><b>Trips → Set up sync → Create sync code</b> on your first device.</li><li>On the other device: <b>Trips → Set up sync</b>, type the code, then <b>Join</b>.</li><li>Edit offline as usual — changes sync automatically when you’re online. The dot at the top shows the state: green synced, amber syncing, grey offline, red problem (tap it for details).</li><li>Data is encrypted with your code before upload; keep the code private.</li></ul>
@@ -1015,7 +1027,7 @@ function subLine(t,tab,r){
  if(tab==='pack')return [r.cat,r.bag,r.qty&&('×'+r.qty),r.note,...custom].filter(Boolean).join(' · ');
  if(tab==='docs')return [r.stage,r.exp&&('expires '+fmtD(r.exp,{day:'numeric',month:'short',year:'numeric'})),r.note,...custom].filter(Boolean).join(' · ');
  if(tab==='plan')return [r.area,num(r.cost)?('~'+r.cost):'',r.note,...custom].filter(Boolean).join(' · ');
- if(tab==='money')return [fmtD(r.date,{day:'numeric',month:'short'}),r.cat,...custom].filter(Boolean).join(' · ');
+ if(tab==='money'){const fx=(r.cur||t.home).toUpperCase()!==t.home.toUpperCase();return [fmtD(r.date,{day:'numeric',month:'short'}),r.cat,fx&&num(r.paid)>0?'from card statement':fx&&num(r.rate)?'@ '+num(r.rate).toLocaleString():'',...custom].filter(Boolean).join(' · ')}
  return '';
 }
 const ckBtn=(r,k,label,act)=>`<button class="lck${act?' act':''}" data-act="chk" data-ck="${k}" aria-pressed="${!!r[k]}" aria-label="${label}: ${esc(r.name||'item')}"><span><svg viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span><small>${label}</small></button>`;
@@ -1028,7 +1040,7 @@ function listRows(t,tab,rows){
   const expWarn=tab==='docs'&&r.exp&&t.end&&new Date(r.exp)<new Date(new Date(t.end).getTime()+182*864e5);
   let left='',right='';
   if(tab==='plan')left=`<span class="ltime${r.time?'':' none'}">${esc(r.time||'—')}</span>`;
-  if(tab==='money'){const h=conv(t,r.amt,r.cur),cur=(r.cur||t.home).toUpperCase(),inn=r.type==='Brought';
+  if(tab==='money'){const h=convRow(t,r),cur=(r.cur||t.home).toUpperCase(),inn=r.type==='Brought';
    right=`<span class="lamt${inn?' in':''}${h===null&&num(r.amt)?' warn':''}"><b>${inn?'+':'−'}${esc(money(num(r.amt),cur))}</b>${cur!==t.home.toUpperCase()&&num(r.amt)?`<small>${h===null?'set rate':esc(money(h,t.home))}</small>`:''}</span>`}
   const checks=tab==='pack'||tab==='docs'?ckBtn(r,'done','Go',ck==='done')+ckBtn(r,'back','Back',ck==='back'):tab==='plan'?ckBtn(r,'done','Visited',true):'';
   out.push(`<div class="lrow${r[ck]&&tab!=='money'?' done':''}" data-id="${r.id}"><button class="lmain" data-act="redit" aria-label="Edit ${esc(name||'item')}">${left}<span class="ltx"><span class="lt${name?'':' empty'}">${esc(name||'No name yet')}</span>${sub?`<span class="ls${expWarn?' warn':''}">${esc(sub)}${expWarn?' — renew?':''}</span>`:''}</span>${right}</button>${checks}</div>`);
@@ -1048,7 +1060,8 @@ function rowEditor(id,isNew){
   if(c.t==='check')return `<label class="toggle rk"><input type="checkbox" data-rk="${c.k}"${r[c.k]?' checked':''}>${checkLabel(c.k)}</label>`;
   if(c.t==='select')return `<div class="f"><label for="rk-${c.k}">${esc(c.l)}</label><select id="rk-${c.k}" data-rk="${c.k}">${c.opts.map(o=>`<option${o===r[c.k]?' selected':''}>${o}</option>`).join('')}</select></div>`;
   const type=c.t==='date'?'date':c.t==='time'?'time':'text';
-  return `<div class="f"><label for="rk-${esc(c.k)}">${esc(c.l)}</label><input id="rk-${esc(c.k)}" type="${type}" data-rk="${esc(c.k)}" value="${esc(r[c.k]??'')}"${c.t==='num'?' inputmode="decimal"':''}${c.list?` list="dl-${tab}-${c.k}"`:''} autocomplete="off" enterkeyhint="next"></div>`};
+  const lab=tab==='money'&&c.k==='rate'?`Exchange rate for this expense (1 ${r.cur||'foreign'} = ? ${t.home})`:tab==='money'&&c.k==='paid'?`Charged in ${t.home} — optional, exact amount from your card statement`:c.l;
+  return `<div class="f"><label for="rk-${esc(c.k)}">${esc(lab)}</label><input id="rk-${esc(c.k)}" type="${type}" data-rk="${esc(c.k)}" value="${esc(r[c.k]??'')}"${c.t==='num'?' inputmode="decimal"':''}${c.list?` list="dl-${tab}-${c.k}"`:''} autocomplete="off" enterkeyhint="next"></div>`};
  const first=cols.find(c=>c.k===FIRST[tab]),rest=cols.filter(c=>c!==first&&c.t!=='check'),checks=cols.filter(c=>c.t==='check');
  openSheet(`<h2>${isNew?'Add':'Edit'} ${ITEM[tab]}</h2>${field(first)}${rest.map(field).join('')}${checks.length?`<div style="display:flex;flex-wrap:wrap">${checks.map(field).join('')}</div>`:''}
   <div class="acts"><button class="btn danger" data-s="re-del" style="margin-right:auto">Delete</button><button class="btn pri" data-s="re-done">Done</button></div>`);
@@ -1057,7 +1070,8 @@ function rowEditor(id,isNew){
   if(isNew&&i>=0){const x=arr[i];if(!String(x[FIRST[tab]]||'').trim()&&!(tab==='money'&&num(x.amt)))arr.splice(i,1)}
   renderAll()};
 }
-function rowEdit(e){const el=e.target,k=el.dataset?.rk;if(!k)return;const r=trip()[S.tab]?.find(x=>x.id===sh.dataset.rid);if(!r)return;r[k]=el.type==='checkbox'?el.checked:el.value;save()}
+function rowEdit(e){const el=e.target,k=el.dataset?.rk;if(!k)return;const r=trip()[S.tab]?.find(x=>x.id===sh.dataset.rid);if(!r)return;const prev=r[k];r[k]=el.type==='checkbox'?el.checked:el.value;
+ if(S.tab==='money'&&k==='cur'&&prev!==r[k]){autoRate(trip(),r,prev);const ri=$('#rk-rate');if(ri)ri.value=r.rate??''}save()}
 sh.addEventListener('input',rowEdit);sh.addEventListener('change',rowEdit);
 function rowAction(a){
  const tab=S.tab,arr=trip()[tab],id=sh.dataset.rid;
@@ -1076,13 +1090,13 @@ function pasteListGo(){
  const added=[];let from=arr.at(-1)||null;
  for(const line of lines){const r=newRow(tab,from);line.split('\t').forEach((v,j)=>{const c=cols[start+j];if(!c)return;v=v.trim();
   if(c.t==='select'){const o=c.opts.find(o=>o.toLowerCase()===v.toLowerCase());if(o)r[c.k]=o}else if(c.t==='num')r[c.k]=String(num(v)||'');else r[c.k]=v});
-  arr.push(r);added.push(r.id);from=r}
+  if(tab==='money')autoRate(t,r,null);arr.push(r);added.push(r.id);from=r}
  closeSheet();renderAll();
  toast(`Added ${added.length} row${added.length>1?'s':''}`,'Undo',()=>{for(const id of added){const i=arr.findIndex(x=>x.id===id);if(i>=0)arr.splice(i,1)}renderAll()});
 }
 
 /* diary */
-function daySpent(t,date){let s=0,miss=false;for(const r of t.money){if(r.type==='Brought'||!date||r.date!==date)continue;const v=conv(t,r.amt,r.cur);if(v===null){if(num(r.amt))miss=true}else s+=v}return {s,miss}}
+function daySpent(t,date){let s=0,miss=false;for(const r of t.money){if(r.type==='Brought'||!date||r.date!==date)continue;const v=convRow(t,r);if(v===null){if(num(r.amt))miss=true}else s+=v}return {s,miss}}
 function dayLabel(t,d){if(!d)return 'No date';let n='';if(t.start){const k=Math.round((new Date(d+'T00:00')-new Date(t.start+'T00:00'))/864e5)+1;const e=t.end?Math.round((new Date(t.end+'T00:00')-new Date(t.start+'T00:00'))/864e5)+1:99;if(k>=1&&k<=e)n=`Day ${k} · `}return n+fmtD(d)}
 const starsHTML=n=>`<span class="stars" aria-label="Rating ${n} of 5">${[1,2,3,4,5].map(i=>`<i class="${i<=n?'on':''}" aria-hidden="true">★</i>`).join('')}</span>`;
 function lessonsFor(t){

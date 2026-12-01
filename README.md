@@ -21,7 +21,7 @@ Four sections: **Checklist** (Packing + Documents), **Plan**, **Money** and **Jo
 | Packing | Item, category, qty, bag, notes; Go + Back ticks; Missing filter on the way home |
 | Documents | Grouped by stage: Before departure, At departure, In transit, On arrival, Return trip. Add your own stages. Red expiry date if it expires within 6 months of your return |
 | Itinerary | Date, time, place, area, est. cost, notes; one chip per day |
-| Money | Brought vs Spent, multi-currency, per-trip rates, money left, per-day allowance, spending by category |
+| Money | Brought vs Spent, multi-currency; each expense keeps the rate of the day it was added (editable), or the exact amount from your card statement; money left, per-day allowance, spending by category |
 | Notes | Cards for hotel address & phone, contacts, flights, emergency numbers, Wi-Fi. Templates or blank, any fields. **Copy** on every value, **Call** for phone numbers, **Map** for addresses |
 | Diary | Journal → Diary: one entry per day with title, text, 1–5 rating and that day's spending from Money. Mark a **lesson for next trip**; lessons from earlier trips to the same destination show at the top when you plan again |
 | Custom columns | Tap **+** at the end of the headers to add Text / Number / Date columns per tab |

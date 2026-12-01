@@ -24,6 +24,7 @@ Hosted on GitHub Pages; sync server is a Cloudflare Worker + D1.
 - Never re-render or re-sort the table while a cell is being edited (use `refreshSide()`); row order is frozen until a header is tapped (`ordered()`).
 - Rows always have a unique `id`; custom columns have keys `c_xxxxxxxx`.
 - Pack/docs rows: `done` = Go tick, `back` = Back tick.
+- Money rows: `rate` = this expense's own rate (locked from `trip.rates` when added; `autoRate()`), `paid` = exact amount charged in home currency (wins). Always convert with `convRow(t,r)`: paid > rate > trip default.
 - Sync state lives in `tripkit.sync` (`code, url, ver, base`). Merge is a 3-way merge (base/local/remote) keyed by `id`/`k` — keep ids stable.
 
 ## Design rules (Emil Kowalski)
